@@ -8,16 +8,17 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Syne"', '"Space Grotesk"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         obsidian: {
-          950: '#03050a',
-          900: '#070b14',
-          800: '#0d1424',
-          700: '#131d33',
+          950: '#020308',
+          900: '#050814',
+          800: '#0a1022',
+          700: '#121b33',
         },
         aethereal: {
           cyan: '#22d3ee',
@@ -25,25 +26,6 @@ module.exports = {
           violet: '#a855f7',
           emerald: '#10b981',
           amber: '#f59e0b',
-        },
-      },
-      animation: {
-        'float-slow': 'floatSlow 8s ease-in-out infinite',
-        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-        'shimmer-sweep': 'shimmerSweep 3.2s linear infinite',
-      },
-      keyframes: {
-        floatSlow: {
-          '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
-          '50%': { transform: 'translate3d(0, -14px, 0)' },
-        },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
-          '50%': { opacity: '0.95', transform: 'scale(1.06)' },
-        },
-        shimmerSweep: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
         },
       },
       boxShadow: {

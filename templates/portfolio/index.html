@@ -2,70 +2,49 @@
 
 {% block content %}
 <!-- =========================================================
-     1. INTRO SECTION (Dynamic Backend + 3D Parallax + Tilt)
+     01 // ORIGIN NEXUS (Dynamic Backend + 3D Spline Portal)
      ========================================================= -->
 <section id="intro" class="relative min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
-  <!-- Parallax Ambient Orbs -->
-  <div
-    data-parallax-speed="0.22"
-    aria-hidden="true"
-    class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-cyan-500/15 blur-[110px]"
-  ></div>
-  <div
-    data-parallax-speed="-0.18"
-    aria-hidden="true"
-    class="pointer-events-none absolute top-1/3 right-0 h-96 w-96 rounded-full bg-indigo-500/15 blur-[120px]"
-  ></div>
-
   <div class="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
     {% with intro=portfolio.intro %}
     <div class="grid items-center gap-12 lg:grid-cols-12">
-      <!-- Left: Dynamic Executive Narrative -->
-      <div class="lg:col-span-7 min-w-0 space-y-6" data-parallax-speed="0.06">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="section-badge">
-            <span class="h-2 w-2 rounded-full bg-cyan-400 animate-ping"></span>
-            {{ intro.eyebrow_badge|default:"CEO & Founder · Aethereal Logic Technologies" }}
-          </span>
-          {% if intro.availability_badge %}
-            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-[11px] font-medium text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              {{ intro.availability_badge }}
-            </span>
-          {% endif %}
+      <!-- Left: Editorial Multiverse Typography -->
+      <div class="lg:col-span-7 min-w-0 space-y-6" data-parallax-speed="0.08">
+        <div class="chapter-eyebrow">
+          <span class="chapter-eyebrow-line"></span>
+          <span>01 // {{ intro.eyebrow_badge|default:"CEO & Founder · Aethereal Logic Technologies" }}</span>
         </div>
 
-        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-400">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300/80">
           {{ intro.greeting_kicker }}
         </p>
 
-        <h1 class="font-display-tight text-4xl sm:text-5xl lg:text-6xl xl:text-[4.15rem] font-bold leading-[1.06] text-white">
+        <h1 class="font-display-tight text-4xl sm:text-5xl lg:text-6xl xl:text-[4.35rem] font-extrabold leading-[1.03] text-white">
           {{ intro.headline_prefix }}
-          <span class="text-gradient-aethereal block sm:inline"> {{ intro.headline_accent }} </span>
+          <span class="font-serif-accent text-gradient-aethereal block sm:inline font-normal text-[1.12em]">
+            {{ intro.headline_accent }}
+          </span>
           <span class="block text-slate-100">{{ intro.headline_suffix }}</span>
         </h1>
 
-        <div class="space-y-2">
-          <h2 class="text-base sm:text-lg font-semibold text-cyan-200">
-            {{ intro.full_name }} — {{ intro.executive_title }}
-          </h2>
-          <p class="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">
+        <div class="max-w-2xl space-y-2 border-l border-purple-400/35 pl-5">
+          <div class="text-sm sm:text-base font-semibold text-white">
+            {{ intro.full_name }} <span class="text-slate-400 font-normal">— {{ intro.executive_title }}</span>
+          </div>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-300/90">
             {{ intro.summary_bio }}
           </p>
         </div>
 
-        <!-- CTAs & Resume -->
+        <!-- Portal CTAs & Social Strip -->
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a
-            href="{{ intro.primary_cta_url|default:'#careers' }}"
-            class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-cyan-500/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
-          >
-            {{ intro.primary_cta_label|default:"Explore Career Arc" }}
-            <span aria-hidden="true">↓</span>
+          <a href="{{ intro.primary_cta_url|default:'#careers' }}" class="portal-cta-btn">
+            <span>{{ intro.primary_cta_label|default:"Enter Career Trajectory" }}</span>
+            <span aria-hidden="true" class="text-cyan-300">↓</span>
           </a>
           <a
             href="{{ intro.secondary_cta_url|default:'#contact' }}"
-            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-cyan-400/50 hover:bg-white/[0.08]"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-md transition-all hover:border-purple-400/50 hover:text-white"
           >
             {{ intro.secondary_cta_label|default:"Contact Smarak" }}
           </a>
@@ -74,40 +53,36 @@
               href="{{ intro.resume_url }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-3 text-xs font-semibold text-slate-300 hover:border-white/30 hover:text-white"
+              class="font-mono text-xs uppercase tracking-wider text-slate-400 hover:text-cyan-300 px-2 py-2"
             >
-              Resume / Dossier ↗
+              Dossier ↗
             </a>
           {% endif %}
         </div>
 
-        <!-- Dynamic Hero Social Links -->
         {% if hero_socials %}
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-mono">
             {% for soc in hero_socials %}
               <a
                 href="{{ soc.url }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/60 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                class="text-slate-400 transition-colors hover:text-cyan-300"
               >
-                <span>{{ soc.label }}</span>
-                {% if soc.handle %}
-                  <span class="text-slate-500">{{ soc.handle }}</span>
-                {% endif %}
+                {{ soc.label }}{% if soc.handle %} <span class="text-slate-600">({{ soc.handle }})</span>{% endif %}
               </a>
             {% endfor %}
           </div>
         {% endif %}
       </div>
 
-      <!-- Right: 3D Tilt Executive Monolith Card -->
-      <div class="lg:col-span-5 min-w-0 perspective-stage" data-parallax-speed="-0.08">
+      <!-- Right: Chamfered Holographic Monolith Frame -->
+      <div class="lg:col-span-5 min-w-0 perspective-stage" data-parallax-speed="-0.09">
         <div
-          data-tilt-max="9"
-          class="hero-3d-frame tilt-3d-target glass-panel spotlight-card mx-auto max-w-md rounded-[2rem] p-4 sm:p-5 shadow-card-3d"
+          data-tilt-max="11"
+          class="hero-3d-frame tilt-3d-target multiverse-rim glass-panel spotlight-card chamfer-frame mx-auto max-w-md p-3.5 sm:p-4 shadow-card-3d"
         >
-          <div class="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-900 aspect-[4/4.6]">
+          <div class="relative overflow-hidden chamfer-frame border border-white/10 bg-slate-950 aspect-[4/4.6]">
             {% if intro.profile_image_url %}
               <img
                 src="{{ intro.profile_image_url }}"
@@ -115,25 +90,21 @@
                 class="h-full w-full object-cover"
               />
             {% else %}
-              <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-900 to-obsidian-950 font-display-tight text-6xl font-bold text-cyan-300">
+              <div class="flex h-full w-full items-center justify-center font-display-tight text-6xl font-bold text-cyan-300">
                 SH
               </div>
             {% endif %}
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
 
-            <!-- Floating 3D Depth Badges -->
             <div class="hero-3d-float-badge absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-              <span class="rounded-full border border-white/15 bg-slate-950/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-300 backdrop-blur-md">
+              <span class="rounded-full border border-white/15 bg-slate-950/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200 backdrop-blur-md">
                 {{ intro.location_text }}
-              </span>
-              <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-300 backdrop-blur-md">
-                ONLINE
               </span>
             </div>
 
-            <div class="hero-3d-float-badge absolute bottom-4 left-4 right-4 rounded-2xl border border-white/15 bg-slate-950/80 p-4 backdrop-blur-xl">
-              <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-cyan-300">
-                Founder & Chief Executive
+            <div class="hero-3d-float-badge absolute bottom-4 left-4 right-4 border-t border-white/15 bg-slate-950/75 p-4 backdrop-blur-xl">
+              <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-purple-300">
+                Founder &amp; Chief Executive
               </div>
               <div class="font-display-tight text-xl font-bold text-white mt-0.5">
                 {{ intro.full_name }}
@@ -157,19 +128,19 @@
       </div>
     </div>
 
-    <!-- Dynamic Executive Metrics Strip -->
+    <!-- Hairline Executive Telemetry Strip -->
     {% if intro.metrics %}
-      <div class="mt-12 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4" data-reveal-3d>
+      <div class="mt-14 grid grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 bg-slate-950/35 backdrop-blur-md lg:grid-cols-4" data-scroll-3d>
         {% for metric in intro.metrics %}
-          <div class="glass-panel glass-panel-hover spotlight-card rounded-2xl p-4 sm:p-5">
+          <div class="p-5 sm:p-6">
             <div class="font-display-tight text-xl sm:text-2xl font-bold text-white">
               {{ metric.value }}
             </div>
-            <div class="mt-1 text-xs sm:text-sm font-semibold text-cyan-300">
+            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
               {{ metric.label }}
             </div>
             {% if metric.sublabel %}
-              <div class="mt-0.5 text-[11px] text-slate-400">
+              <div class="mt-0.5 text-xs text-slate-400">
                 {{ metric.sublabel }}
               </div>
             {% endif %}
@@ -182,183 +153,163 @@
 </section>
 
 <!-- =========================================================
-     2. CAREERS SECTION (LinkedIn-Complete + Parallax Spine)
+     02 // TEMPORAL ARCHIVE: CAREERS (Sticky Rail + 3D Cards)
      ========================================================= -->
-<section id="careers" class="relative py-20 sm:py-28 overflow-x-clip">
+<section id="careers" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 max-w-3xl" data-reveal-3d>
-      <span class="section-badge mb-4">
-        {{ portfolio.sections.careers.badge|default:"Executive Trajectory" }}
-      </span>
-      <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        {{ portfolio.sections.careers.title|default:"Careers & Leadership" }}
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
-        {{ portfolio.sections.careers.subtitle }}
-      </p>
-    </div>
-
-    <div class="relative pl-6 sm:pl-10">
-      <!-- Vertical Timeline Spine -->
-      <div class="absolute left-2 sm:left-3.5 top-2 bottom-2 w-[2px] bg-white/10 rounded-full overflow-hidden">
-        <div
-          id="careers-spine-progress"
-          class="h-full w-full bg-gradient-to-b from-cyan-400 via-indigo-400 to-purple-500"
-        ></div>
+    <div class="grid gap-12 lg:grid-cols-12 items-start">
+      <!-- Sticky Left Editorial Chapter Anchor -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4" data-parallax-speed="0.06">
+        <div class="chapter-eyebrow">
+          <span class="chapter-eyebrow-line"></span>
+          <span>02 // {{ portfolio.sections.careers.badge|default:"Executive Trajectory" }}</span>
+        </div>
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+          {{ portfolio.sections.careers.title|default:"Careers & Leadership" }}
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-400">
+          {{ portfolio.sections.careers.subtitle }}
+        </p>
+        <div class="hidden lg:block pt-4 font-mono text-[11px] text-slate-500">
+          Z-DEPTH: -2 TO -16 LY
+        </div>
       </div>
 
-      <div class="space-y-8">
-        {% for job in portfolio.careers %}
-          <article
-            data-reveal-3d
-            data-tilt-max="4"
-            class="glass-panel glass-panel-hover spotlight-card tilt-3d-target relative rounded-3xl p-6 sm:p-8"
-          >
-            <!-- Timeline Node -->
-            <span
-              class="absolute -left-[25px] sm:-left-[37px] top-8 flex h-4 w-4 items-center justify-center rounded-full border-2 border-obsidian-950 {% if job.is_current %}bg-emerald-400 shadow-[0_0_16px_#34d399]{% else %}bg-cyan-400 shadow-[0_0_12px_#22d3ee]{% endif %}"
-            ></span>
+      <!-- Right: Scrubbed 3D Career Cards -->
+      <div class="lg:col-span-8 relative pl-6 sm:pl-10">
+        <div class="absolute left-2 sm:left-3.5 top-2 bottom-2 w-[1px] bg-white/10">
+          <div
+            id="careers-spine-progress"
+            class="h-full w-full bg-gradient-to-b from-cyan-400 via-purple-400 to-amber-400"
+          ></div>
+        </div>
 
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-              <div class="flex items-start gap-4">
-                {% if job.company_logo_url %}
-                  <img
-                    src="{{ job.company_logo_url }}"
-                    alt="{{ job.company_name }}"
-                    loading="lazy"
-                    class="h-14 w-14 shrink-0 rounded-2xl border border-white/15 object-cover bg-slate-900"
-                  />
-                {% else %}
-                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-slate-900 font-display-tight text-sm font-bold text-cyan-300">
-                    {{ job.company_name|slice:":2"|upper }}
-                  </div>
-                {% endif %}
+        <div class="space-y-8">
+          {% for job in portfolio.careers %}
+            <article
+              data-scroll-3d
+              data-tilt-max="4"
+              class="glass-panel glass-panel-hover spotlight-card multiverse-rim tilt-3d-target relative rounded-2xl p-6 sm:p-8"
+            >
+              <span
+                class="absolute -left-[22px] sm:-left-[34px] top-8 h-3 w-3 rounded-full border border-obsidian-950 {% if job.is_current %}bg-emerald-400 shadow-[0_0_18px_#34d399]{% else %}bg-purple-400 shadow-[0_0_14px_#a855f7]{% endif %}"
+              ></span>
 
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-display-tight text-xl sm:text-2xl font-bold text-white">
-                      {{ job.title }}
-                    </h3>
-                    {% if job.is_current %}
-                      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Current Role
-                      </span>
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div class="flex items-start gap-4">
+                  {% if job.company_logo_url %}
+                    <img
+                      src="{{ job.company_logo_url }}"
+                      alt="{{ job.company_name }}"
+                      loading="lazy"
+                      class="h-12 w-12 shrink-0 rounded-xl border border-white/15 object-cover bg-slate-950"
+                    />
+                  {% endif %}
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display-tight text-xl sm:text-2xl font-bold text-white">
+                        {{ job.title }}
+                      </h3>
+                      {% if job.is_current %}
+                        <span class="rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                          Active
+                        </span>
+                      {% endif %}
+                    </div>
+                    <div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-200">
+                      {% if job.company_url %}
+                        <a href="{{ job.company_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-cyan-300 hover:underline">
+                          {{ job.company_name }} ↗
+                        </a>
+                      {% else %}
+                        <span class="font-semibold text-cyan-200">{{ job.company_name }}</span>
+                      {% endif %}
+                      <span class="text-slate-600">/</span>
+                      <span class="font-mono text-xs text-slate-300">{{ job.employment_type }}</span>
+                      {% if job.industry %}
+                        <span class="text-slate-600">/</span>
+                        <span class="text-xs text-slate-400">{{ job.industry }}</span>
+                      {% endif %}
+                    </div>
+                    {% if job.headline_summary %}
+                      <p class="mt-2 text-xs text-slate-400">{{ job.headline_summary }}</p>
                     {% endif %}
                   </div>
+                </div>
 
-                  <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-200">
-                    {% if job.company_url %}
-                      <a href="{{ job.company_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-cyan-300 hover:underline">
-                        {{ job.company_name }} ↗
-                      </a>
-                    {% else %}
-                      <span class="font-semibold text-cyan-200">{{ job.company_name }}</span>
-                    {% endif %}
-                    <span class="text-slate-600">·</span>
-                    <span class="rounded-md bg-white/[0.06] px-2 py-0.5 text-xs font-medium text-slate-300">
-                      {{ job.employment_type }}
-                    </span>
-                    {% if job.industry %}
-                      <span class="text-slate-600">·</span>
-                      <span class="text-xs text-slate-400">{{ job.industry }}</span>
-                    {% endif %}
+                <div class="shrink-0 sm:text-right font-mono text-xs">
+                  <div class="text-white font-semibold">
+                    {{ job.date_range }}
+                    {% if job.duration %}<span class="text-purple-300">· {{ job.duration }}</span>{% endif %}
                   </div>
-
-                  {% if job.headline_summary %}
-                    <p class="mt-2 text-xs sm:text-sm font-medium text-slate-400">
-                      {{ job.headline_summary }}
-                    </p>
+                  {% if job.location %}
+                    <div class="text-slate-400 mt-0.5">{{ job.location }} · {{ job.location_type }}</div>
                   {% endif %}
                 </div>
               </div>
 
-              <!-- LinkedIn Timeline & Location Meta -->
-              <div class="shrink-0 space-y-1 sm:text-right">
-                <div class="font-mono text-xs font-semibold text-white">
-                  {{ job.date_range }}
-                  {% if job.duration %}
-                    <span class="text-cyan-300">· {{ job.duration }}</span>
-                  {% endif %}
+              {% if job.key_achievement_metric %}
+                <div class="mt-5 border-l-2 border-cyan-400/70 bg-white/[0.02] px-4 py-2.5 text-xs sm:text-sm text-cyan-100">
+                  {{ job.key_achievement_metric }}
                 </div>
-                {% if job.location %}
-                  <div class="text-xs text-slate-400">
-                    {{ job.location }} · <span class="text-slate-300">{{ job.location_type }}</span>
-                  </div>
-                {% endif %}
-              </div>
-            </div>
+              {% endif %}
 
-            {% if job.key_achievement_metric %}
-              <div class="mt-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-3 text-xs sm:text-sm font-medium text-cyan-100">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-300 mr-2">Executive Impact:</span>
-                {{ job.key_achievement_metric }}
-              </div>
-            {% endif %}
-
-            {% if job.bullets %}
-              <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
-                {% for bullet in job.bullets %}
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-1 text-cyan-400 text-xs">▹</span>
-                    <span>{{ bullet }}</span>
-                  </li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-
-            {% if job.skills or job.media_title %}
-              <div class="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex flex-wrap gap-2">
-                  {% for sk in job.skills %}
-                    <button
-                      type="button"
-                      data-jump-skill="{{ sk.slug }}"
-                      class="skill-pill"
-                    >
-                      <span class="h-1.5 w-1.5 rounded-full" style="background-color: {{ sk.color }};"></span>
-                      {{ sk.name }}
-                    </button>
+              {% if job.bullets %}
+                <ul class="mt-5 space-y-2 text-sm leading-relaxed text-slate-300">
+                  {% for bullet in job.bullets %}
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-purple-400"></span>
+                      <span>{{ bullet }}</span>
+                    </li>
                   {% endfor %}
-                </div>
+                </ul>
+              {% endif %}
 
-                {% if job.media_title %}
-                  <a
-                    href="{{ job.media_url|default:'#contact' }}"
-                    {% if job.media_url %}target="_blank" rel="noopener noreferrer"{% endif %}
-                    class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-white"
-                  >
-                    <span>📎 {{ job.media_title }}</span>
-                  </a>
-                {% endif %}
-              </div>
-            {% endif %}
-          </article>
-        {% endfor %}
+              {% if job.skills or job.media_title %}
+                <div class="mt-6 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div class="flex flex-wrap gap-1.5">
+                    {% for sk in job.skills %}
+                      <button type="button" data-jump-skill="{{ sk.slug }}" class="skill-pill">
+                        <span class="h-1.5 w-1.5 rounded-full" style="background-color: {{ sk.color }};"></span>
+                        {{ sk.name }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                  {% if job.media_title %}
+                    <a
+                      href="{{ job.media_url|default:'#contact' }}"
+                      {% if job.media_url %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      class="shrink-0 font-mono text-xs text-cyan-300 hover:underline"
+                    >
+                      {{ job.media_title }} ↗
+                    </a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     3. EDUCATION SECTION (LinkedIn-Complete)
+     03 // RESEARCH & ACADEMIA: EDUCATION
      ========================================================= -->
-<section id="education" class="relative py-20 sm:py-28 overflow-x-clip">
-  <div
-    data-parallax-speed="0.16"
-    aria-hidden="true"
-    class="pointer-events-none absolute right-10 top-10 h-72 w-72 rounded-full bg-indigo-500/12 blur-[100px]"
-  ></div>
-
+<section id="education" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 max-w-3xl" data-reveal-3d>
-      <span class="section-badge mb-4">
-        {{ portfolio.sections.education.badge|default:"Academic Foundation" }}
-      </span>
-      <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        {{ portfolio.sections.education.title|default:"Education & Research" }}
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
+    <div class="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-scroll-3d>
+      <div class="max-w-2xl">
+        <div class="chapter-eyebrow mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>03 // {{ portfolio.sections.education.badge|default:"Academic Foundation" }}</span>
+        </div>
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          {{ portfolio.sections.education.title|default:"Education & Research" }}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-400">
         {{ portfolio.sections.education.subtitle }}
       </p>
     </div>
@@ -366,47 +317,37 @@
     <div class="grid gap-6 lg:grid-cols-2">
       {% for edu in portfolio.education %}
         <article
-          data-reveal-3d
+          data-scroll-3d
           data-tilt-max="5"
-          class="glass-panel glass-panel-hover spotlight-card tilt-3d-target flex flex-col justify-between rounded-3xl p-6 sm:p-8"
+          class="glass-panel glass-panel-hover spotlight-card multiverse-rim tilt-3d-target flex flex-col justify-between rounded-2xl p-6 sm:p-8"
         >
           <div>
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-start gap-4">
-                {% if edu.school_logo_url %}
-                  <img
-                    src="{{ edu.school_logo_url }}"
-                    alt="{{ edu.school_name }}"
-                    loading="lazy"
-                    class="h-14 w-14 shrink-0 rounded-2xl border border-white/15 object-cover bg-slate-900"
-                  />
-                {% else %}
-                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-slate-900 font-display-tight text-sm font-bold text-indigo-300">
-                    {{ edu.school_name|slice:":2"|upper }}
-                  </div>
-                {% endif %}
-                <div>
-                  <h3 class="font-display-tight text-xl font-bold text-white leading-snug">
-                    {{ edu.school_name }}
-                  </h3>
-                  <p class="mt-1 text-sm font-semibold text-cyan-300">
-                    {{ edu.degree }} · {{ edu.field_of_study }}
-                  </p>
-                </div>
+            <div class="flex items-start gap-4">
+              {% if edu.school_logo_url %}
+                <img
+                  src="{{ edu.school_logo_url }}"
+                  alt="{{ edu.school_name }}"
+                  loading="lazy"
+                  class="h-14 w-14 shrink-0 rounded-xl border border-white/15 object-cover bg-slate-950"
+                />
+              {% endif %}
+              <div>
+                <h3 class="font-display-tight text-xl font-bold text-white leading-snug">
+                  {{ edu.school_name }}
+                </h3>
+                <p class="mt-1 text-sm font-medium text-cyan-300">
+                  {{ edu.degree }} · {{ edu.field_of_study }}
+                </p>
               </div>
             </div>
 
-            <div class="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
-              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-slate-200">
-                {{ edu.date_range }}
-              </span>
+            <div class="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
+              <span class="text-slate-200">{{ edu.date_range }}</span>
               {% if edu.grade %}
-                <span class="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 font-semibold text-amber-200">
-                  Grade: {{ edu.grade }}
-                </span>
+                <span class="text-amber-300">· {{ edu.grade }}</span>
               {% endif %}
               {% if edu.location %}
-                <span class="text-slate-400">{{ edu.location }}</span>
+                <span>· {{ edu.location }}</span>
               {% endif %}
             </div>
 
@@ -417,9 +358,9 @@
             {% endif %}
 
             {% if edu.activities_and_societies %}
-              <div class="mt-4 rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-                <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-indigo-300 mb-1">
-                  Activities & Societies
+              <div class="mt-5 border-t border-white/10 pt-4">
+                <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300 mb-1">
+                  Activities &amp; Societies
                 </div>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {{ edu.activities_and_societies }}
@@ -429,7 +370,7 @@
           </div>
 
           {% if edu.skills %}
-            <div class="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+            <div class="mt-6 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
               {% for sk in edu.skills %}
                 <button type="button" data-jump-skill="{{ sk.slug }}" class="skill-pill">
                   <span class="h-1.5 w-1.5 rounded-full" style="background-color: {{ sk.color }};"></span>
@@ -445,15 +386,16 @@
 </section>
 
 <!-- =========================================================
-     4. SKILLS SECTION (Rotational / Revolutional + LinkedIn)
+     04 // QUANTUM ASTROLABE: ROTATIONAL SKILLS
      ========================================================= -->
-<section id="skills" class="relative py-20 sm:py-28 overflow-x-clip">
+<section id="skills" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10" data-reveal-3d>
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10" data-scroll-3d>
       <div class="max-w-2xl">
-        <span class="section-badge mb-4">
-          {{ portfolio.sections.skills.badge|default:"Revolutional Competency Core" }}
-        </span>
+        <div class="chapter-eyebrow mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>04 // {{ portfolio.sections.skills.badge|default:"Revolutional Competency Core" }}</span>
+        </div>
         <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
           {{ portfolio.sections.skills.title|default:"Interactive Skills Orbit" }}
         </h2>
@@ -462,77 +404,90 @@
         </p>
       </div>
 
-      <!-- Accessible Orbit Controls -->
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           id="skills-toggle-play"
           type="button"
           aria-pressed="false"
-          class="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/10"
+          class="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:border-cyan-400/50"
         >
           Pause Orbit
         </button>
         <button
           id="skills-toggle-view"
           type="button"
-          class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-400/20"
+          class="rounded-full border border-purple-400/40 bg-purple-400/10 px-4 py-2 font-mono text-xs uppercase tracking-wider text-purple-200 transition-colors hover:bg-purple-400/20"
         >
           Matrix View
         </button>
       </div>
     </div>
 
-    <!-- Category Filters -->
-    <div id="skills-category-filters" class="mb-10 flex flex-wrap gap-2" data-reveal-3d></div>
+    <div id="skills-category-filters" class="mb-10 flex flex-wrap gap-2" data-scroll-3d></div>
 
     <div id="skills-interactive-root" class="grid items-center gap-8 lg:grid-cols-12">
-      <!-- Left: Rotational / Revolutional Orbital Arena + Optional Matrix Grid -->
-      <div class="lg:col-span-7 min-w-0" data-reveal-3d>
+      <!-- Left: Multiverse Quantum Astrolabe Orbit -->
+      <div class="lg:col-span-7 min-w-0" data-scroll-3d>
         <div
           id="skills-orbit-arena"
-          class="orbit-arena glass-panel rounded-[2.25rem] p-4 sm:p-6 overflow-hidden"
+          class="orbit-arena multiverse-rim glass-panel rounded-[2.25rem] p-4 sm:p-6 overflow-hidden"
         >
-          <!-- 3 Orbital Concentric Rings -->
+          <!-- Rotating Astrolabe Geometric Reticle -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 400"
+            class="astrolabe-spin-slow pointer-events-none absolute top-1/2 left-1/2 h-[92%] w-[92%] opacity-25"
+          >
+            <circle cx="200" cy="200" r="190" fill="none" stroke="url(#astroGrad)" stroke-width="0.7" stroke-dasharray="4 10" />
+            <polygon points="200,18 358,290 42,290" fill="none" stroke="#22d3ee" stroke-width="0.5" stroke-opacity="0.45" />
+            <polygon points="200,382 42,110 358,110" fill="none" stroke="#a855f7" stroke-width="0.5" stroke-opacity="0.45" />
+            <defs>
+              <linearGradient id="astroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Orbital Tracks -->
           <div class="orbit-track" aria-hidden="true"></div>
           <div class="orbit-track" aria-hidden="true"></div>
           <div class="orbit-track" aria-hidden="true"></div>
 
-          <!-- Central Luminous Hub -->
-          <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-24 sm:w-24 flex-col items-center justify-center overflow-hidden px-1.5 rounded-full border border-cyan-400/40 bg-gradient-to-br from-cyan-400/20 via-indigo-500/20 to-obsidian-950 text-center shadow-[0_0_45px_rgba(34,211,238,0.28)] backdrop-blur-xl">
+          <!-- Singularity Core Hub -->
+          <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-24 sm:w-24 flex-col items-center justify-center overflow-hidden px-1.5 rounded-full border border-purple-400/45 bg-gradient-to-br from-cyan-400/20 via-purple-500/25 to-obsidian-950 text-center shadow-[0_0_45px_rgba(168,85,247,0.35)] backdrop-blur-xl">
             <span class="font-display-tight text-xs sm:text-sm font-bold text-white">CORE</span>
             <span class="hidden sm:block font-mono text-[8px] leading-tight uppercase tracking-wider text-cyan-300">Hover Pause</span>
           </div>
 
-          <!-- Revolving Counter-Rotated Skill Nodes -->
           <div id="skills-orbit-nodes" class="absolute inset-0"></div>
         </div>
 
-        <!-- Mobile Full-Name Quick-Select Strip -->
         <div
           id="skills-mobile-strip"
-          class="sm:hidden mt-4 flex items-center gap-2 overflow-x-auto pb-2"
+          class="no-scrollbar sm:hidden mt-4 flex items-center gap-2 overflow-x-auto pb-2"
         ></div>
 
-        <!-- Structured Matrix Alternative View -->
         <div
           id="skills-matrix-grid"
           class="hidden grid gap-3 sm:grid-cols-2"
         ></div>
       </div>
 
-      <!-- Right: LinkedIn-Grade Skill Inspector -->
-      <div class="lg:col-span-5 min-w-0" data-reveal-3d>
-        <div class="glass-panel rounded-3xl p-6 sm:p-8">
+      <!-- Right: LinkedIn Skill Dossier -->
+      <div class="lg:col-span-5 min-w-0" data-scroll-3d>
+        <div class="glass-panel multiverse-rim rounded-2xl p-6 sm:p-8">
           <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-              LinkedIn Skill Dossier
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+              LinkedIn Competency Dossier
             </span>
             <div class="flex items-center gap-2">
               <button
                 id="skill-prev-btn"
                 type="button"
                 aria-label="Previous skill"
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-200 hover:border-cyan-400/40 hover:text-white"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-200 hover:border-cyan-400/50 hover:text-white"
               >
                 ←
               </button>
@@ -540,13 +495,12 @@
                 id="skill-next-btn"
                 type="button"
                 aria-label="Next skill"
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-200 hover:border-cyan-400/40 hover:text-white"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs text-slate-200 hover:border-cyan-400/50 hover:text-white"
               >
                 →
               </button>
             </div>
           </div>
-
           <div id="skills-inspector-card"></div>
         </div>
       </div>
@@ -555,18 +509,21 @@
 </section>
 
 <!-- =========================================================
-     5. PROJECTS SECTION (LinkedIn-Complete + 3D Cards)
+     05 // DIMENSIONAL CONSTRUCTS: PROJECTS (Asymmetric Showcase)
      ========================================================= -->
-<section id="projects" class="relative py-20 sm:py-28 overflow-x-clip">
+<section id="projects" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 max-w-3xl" data-reveal-3d>
-      <span class="section-badge mb-4">
-        {{ portfolio.sections.projects.badge|default:"Flagship Initiatives" }}
-      </span>
-      <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        {{ portfolio.sections.projects.title|default:"Selected Systems & Projects" }}
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
+    <div class="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-scroll-3d>
+      <div class="max-w-2xl">
+        <div class="chapter-eyebrow mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>05 // {{ portfolio.sections.projects.badge|default:"Flagship Initiatives" }}</span>
+        </div>
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          {{ portfolio.sections.projects.title|default:"Selected Systems & Projects" }}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-400">
         {{ portfolio.sections.projects.subtitle }}
       </p>
     </div>
@@ -574,11 +531,11 @@
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {% for proj in portfolio.projects %}
         <article
-          data-reveal-3d
-          data-tilt-max="6"
-          class="glass-panel glass-panel-hover spotlight-card tilt-3d-target flex flex-col overflow-hidden rounded-3xl"
+          data-scroll-3d
+          data-tilt-max="5"
+          class="glass-panel glass-panel-hover spotlight-card multiverse-rim tilt-3d-target flex flex-col overflow-hidden rounded-2xl {% if forloop.first and portfolio.projects|length > 2 %}lg:col-span-2{% endif %}"
         >
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 border-b border-white/10">
+          <div class="relative {% if forloop.first and portfolio.projects|length > 2 %}aspect-[21/9]{% else %}aspect-[16/10]{% endif %} w-full overflow-hidden bg-slate-950 border-b border-white/10">
             {% if proj.thumbnail_url %}
               <img
                 src="{{ proj.thumbnail_url }}"
@@ -588,13 +545,13 @@
               />
             {% endif %}
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
-            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span class="rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-200 backdrop-blur-md">
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span class="rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 text-slate-200 backdrop-blur-md">
                 {{ proj.date_range }}
               </span>
               {% if proj.is_current %}
-                <span class="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-300 backdrop-blur-md">
-                  Active Build
+                <span class="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 text-emerald-300 backdrop-blur-md">
+                  LIVE BUILD
                 </span>
               {% endif %}
             </div>
@@ -603,30 +560,30 @@
           <div class="flex flex-1 flex-col justify-between p-6">
             <div>
               {% if proj.associated_with %}
-                <div class="text-[11px] font-medium text-cyan-300/90 mb-1.5">
-                  Associated with {{ proj.associated_with }}
+                <div class="font-mono text-[10px] uppercase tracking-wider text-cyan-300/90 mb-1.5">
+                  {{ proj.associated_with }}
                 </div>
               {% endif %}
 
-              <h3 class="font-display-tight text-xl font-bold text-white leading-snug">
+              <h3 class="font-display-tight text-xl sm:text-2xl font-bold text-white leading-snug">
                 {{ proj.name }}
               </h3>
 
               {% if proj.tagline %}
-                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+                <p class="mt-2 text-xs sm:text-sm text-slate-300">
                   {{ proj.tagline }}
                 </p>
               {% endif %}
 
               {% if proj.impact_metric %}
-                <div class="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-2 text-xs font-semibold text-emerald-200">
+                <div class="mt-4 border-l-2 border-emerald-400/60 pl-3 text-xs font-semibold text-emerald-200">
                   {{ proj.impact_metric }}
                 </div>
               {% endif %}
 
               {% if proj.contributors %}
-                <div class="mt-3 text-[11px] text-slate-400">
-                  Team: {{ proj.contributors|join:", " }}
+                <div class="mt-3 font-mono text-[11px] text-slate-400">
+                  Contributors: {{ proj.contributors|join:", " }}
                 </div>
               {% endif %}
             </div>
@@ -644,16 +601,16 @@
                 <button
                   type="button"
                   data-inspect-project="{{ proj.id }}"
-                  class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/20 transition-colors"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-cyan-300 hover:text-purple-300 transition-colors"
                 >
-                  Inspect Case Study →
+                  Inspect Dossier →
                 </button>
                 {% if proj.project_url %}
                   <a
                     href="{{ proj.project_url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-xs font-semibold text-slate-300 hover:text-white"
+                    class="font-mono text-xs text-slate-400 hover:text-white"
                   >
                     Live ↗
                   </a>
@@ -668,68 +625,61 @@
 </section>
 
 <!-- =========================================================
-     6. COURSES SECTION (LinkedIn-Complete Credentials)
+     06 // CREDENTIALS: COURSES (Precision Hairline Ledger)
      ========================================================= -->
-<section id="courses" class="relative py-20 sm:py-28 overflow-x-clip">
+<section id="courses" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 max-w-3xl" data-reveal-3d>
-      <span class="section-badge mb-4">
-        {{ portfolio.sections.courses.badge|default:"Continuous Mastery" }}
-      </span>
-      <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        {{ portfolio.sections.courses.title|default:"Executive & Technical Courses" }}
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
+    <div class="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-scroll-3d>
+      <div class="max-w-2xl">
+        <div class="chapter-eyebrow mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>06 // {{ portfolio.sections.courses.badge|default:"Continuous Mastery" }}</span>
+        </div>
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          {{ portfolio.sections.courses.title|default:"Executive & Technical Courses" }}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-400">
         {{ portfolio.sections.courses.subtitle }}
       </p>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="glass-panel rounded-2xl divide-y divide-white/10 overflow-hidden" data-scroll-3d>
       {% for course in portfolio.courses %}
-        <article
-          data-reveal-3d
-          class="glass-panel glass-panel-hover spotlight-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
-        >
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                {% if course.course_number %}
-                  <span class="rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300">
-                    {{ course.course_number }}
-                  </span>
-                {% endif %}
-                {% if course.completion_date %}
-                  <span class="font-mono text-xs text-slate-400">
-                    Completed {{ course.completion_date }}
-                  </span>
-                {% endif %}
+        <article class="group relative grid gap-5 p-6 sm:p-8 lg:grid-cols-12 items-start transition-colors hover:bg-white/[0.025]">
+          <div class="lg:col-span-3 space-y-1.5 font-mono text-xs">
+            {% if course.course_number %}
+              <div class="inline-block rounded border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 font-semibold text-cyan-300">
+                {{ course.course_number }}
               </div>
-              {% if course.credential_id %}
-                <span class="font-mono text-[11px] text-emerald-300">
-                  ID: {{ course.credential_id }}
-                </span>
-              {% endif %}
-            </div>
+            {% endif %}
+            {% if course.completion_date %}
+              <div class="text-slate-400">Completed {{ course.completion_date }}</div>
+            {% endif %}
+            {% if course.credential_id %}
+              <div class="text-emerald-300/90 text-[11px]">ID · {{ course.credential_id }}</div>
+            {% endif %}
+          </div>
 
-            <h3 class="font-display-tight text-xl font-bold text-white leading-snug">
+          <div class="lg:col-span-6 space-y-2">
+            <h3 class="font-display-tight text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
               {{ course.name }}
             </h3>
-            <p class="mt-1 text-xs sm:text-sm font-medium text-indigo-300">
+            <p class="text-xs font-medium text-purple-300">
               {{ course.provider }}
               {% if course.associated_with and course.associated_with != course.provider %}
-                · Associated with {{ course.associated_with }}
+                · {{ course.associated_with }}
               {% endif %}
             </p>
-
             {% if course.description %}
-              <p class="mt-3.5 text-sm leading-relaxed text-slate-300">
+              <p class="text-sm leading-relaxed text-slate-300">
                 {{ course.description }}
               </p>
             {% endif %}
           </div>
 
-          <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-1.5">
+          <div class="lg:col-span-3 flex flex-col lg:items-end justify-between gap-3">
+            <div class="flex flex-wrap lg:justify-end gap-1.5">
               {% for sk in course.skills %}
                 <button type="button" data-jump-skill="{{ sk.slug }}" class="skill-pill text-[11px]">
                   {{ sk.name }}
@@ -741,9 +691,9 @@
                 href="{{ course.credential_url }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-semibold text-cyan-300 hover:underline"
+                class="font-mono text-xs text-cyan-300 hover:underline"
               >
-                Verify Credential ↗
+                Verify ↗
               </a>
             {% endif %}
           </div>
@@ -754,31 +704,27 @@
 </section>
 
 <!-- =========================================================
-     7. FAMILY SECTION (Interactive 3D Card Shuffle Deck)
+     07 // BLOODLINE: FAMILY (3D Holo-Foil Shuffle Deck)
      ========================================================= -->
-<section id="family" class="relative py-20 sm:py-28 overflow-x-clip">
-  <div
-    data-parallax-speed="-0.14"
-    aria-hidden="true"
-    class="pointer-events-none absolute left-10 bottom-16 h-80 w-80 rounded-full bg-purple-500/12 blur-[110px]"
-  ></div>
-
+<section id="family" class="relative py-24 sm:py-32 overflow-x-clip">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 max-w-3xl" data-reveal-3d>
-      <span class="section-badge mb-4">
-        {{ portfolio.sections.family.badge|default:"The Grounding Force" }}
-      </span>
-      <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        {{ portfolio.sections.family.title|default:"Family & Roots" }}
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
+    <div class="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-scroll-3d>
+      <div class="max-w-2xl">
+        <div class="chapter-eyebrow mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>07 // {{ portfolio.sections.family.badge|default:"The Grounding Force" }}</span>
+        </div>
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          {{ portfolio.sections.family.title|default:"Family & Roots" }}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-400">
         {{ portfolio.sections.family.subtitle }}
       </p>
     </div>
 
     <div class="grid items-center gap-10 lg:grid-cols-12">
-      <!-- Left: Interactive 3D Shuffling Card Stack -->
-      <div class="lg:col-span-6 min-w-0 space-y-6" data-reveal-3d>
+      <div class="lg:col-span-6 min-w-0 space-y-6" data-scroll-3d>
         <div
           id="family-card-deck"
           tabindex="0"
@@ -786,28 +732,27 @@
           class="family-deck-stage focus:outline-none"
         ></div>
 
-        <!-- Deck Controls -->
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button
             id="family-prev-btn"
             type="button"
-            class="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors"
+            class="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors"
           >
-            ← Prev Card
+            ← Prev
           </button>
           <button
             id="family-shuffle-btn"
             type="button"
-            class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-indigo-500/20 hover:brightness-110 transition-all"
+            class="portal-cta-btn px-5 py-2.5 text-xs"
           >
-            <span>↻ Shuffle Deck</span>
+            <span>↻ Shuffle Reality Deck</span>
           </button>
           <button
             id="family-next-btn"
             type="button"
-            class="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors"
+            class="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors"
           >
-            Next Card →
+            Next →
           </button>
         </div>
 
@@ -817,16 +762,15 @@
         </div>
       </div>
 
-      <!-- Right: Synced Family Member Spotlight -->
-      <div class="lg:col-span-6 min-w-0" data-reveal-3d>
-        <div id="family-spotlight-panel" class="glass-panel rounded-3xl p-6 sm:p-9 min-h-[340px]"></div>
+      <div class="lg:col-span-6 min-w-0" data-scroll-3d>
+        <div id="family-spotlight-panel" class="glass-panel multiverse-rim rounded-2xl p-6 sm:p-9 min-h-[340px]"></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- =========================================================
-     8. CONTACT SMARAK SECTION (Backend-Driven Dynamic Design)
+     08 // EVENT HORIZON: CONTACT SMARAK (Dynamic Backend Design)
      ========================================================= -->
 {% with contact=portfolio.contact %}
 {% if contact %}
@@ -834,25 +778,31 @@
   id="contact"
   data-contact-theme="{{ contact.theme_preset }}"
   data-contact-surface="{{ contact.card_surface_style }}"
-  class="relative py-20 sm:py-28 overflow-x-clip"
+  class="relative py-24 sm:py-32 overflow-x-clip"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     {% if contact.layout_style == 'centered_spotlight' %}
-      <div class="mx-auto max-w-3xl text-center mb-10" data-reveal-3d>
-        <span class="section-badge mb-4">{{ contact.section_badge }}</span>
+      <div class="mx-auto max-w-3xl text-center mb-10" data-scroll-3d>
+        <div class="chapter-eyebrow justify-center mb-4">
+          <span class="chapter-eyebrow-line"></span>
+          <span>08 // {{ contact.section_badge }}</span>
+        </div>
         <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
           {{ contact.heading }}
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-300">{{ contact.subheading }}</p>
       </div>
-      <div class="mx-auto max-w-3xl" data-reveal-3d>
+      <div class="mx-auto max-w-3xl" data-scroll-3d>
     {% elif contact.layout_style == 'asymmetric_dock' %}
       <div class="grid gap-10 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-7 lg:order-2" data-reveal-3d>
+        <div class="lg:col-span-7 lg:order-2 min-w-0" data-scroll-3d>
     {% else %}
       <div class="grid gap-10 lg:grid-cols-12 items-start">
-        <div class="lg:col-span-5 space-y-6" data-reveal-3d>
-          <span class="section-badge">{{ contact.section_badge }}</span>
+        <div class="lg:col-span-5 min-w-0 space-y-6" data-scroll-3d>
+          <div class="chapter-eyebrow">
+            <span class="chapter-eyebrow-line"></span>
+            <span>08 // {{ contact.section_badge }}</span>
+          </div>
           <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
             {{ contact.heading }}
           </h2>
@@ -861,24 +811,24 @@
           </p>
 
           {% if contact.show_direct_channels %}
-            <div class="glass-panel rounded-3xl p-6 space-y-4">
-              <div class="flex items-center gap-2.5 text-xs font-semibold text-emerald-300">
+            <div class="glass-panel multiverse-rim rounded-2xl p-6 space-y-4">
+              <div class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
                 <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>{{ contact.availability_status }}</span>
               </div>
               <div class="border-t border-white/10 pt-4 space-y-3 text-sm">
                 <div>
-                  <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Direct Email</div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Direct Transmission</div>
                   <a href="mailto:{{ contact.direct_email }}" class="font-semibold text-white hover:text-cyan-300">
                     {{ contact.direct_email }}
                   </a>
                 </div>
                 <div>
-                  <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Headquarters</div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Headquarters</div>
                   <div class="text-slate-200">{{ contact.office_location }}</div>
                 </div>
                 <div>
-                  <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Response SLA</div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Response SLA</div>
                   <div class="text-slate-300">{{ contact.response_sla }}</div>
                 </div>
                 {% if contact.booking_url %}
@@ -886,7 +836,7 @@
                     href="{{ contact.booking_url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-cyan-300 hover:bg-white/10"
+                    class="inline-flex items-center gap-2 font-mono text-xs text-cyan-300 hover:underline"
                   >
                     Schedule Executive Briefing ↗
                   </a>
@@ -895,18 +845,18 @@
             </div>
           {% endif %}
         </div>
-        <div class="lg:col-span-7" data-reveal-3d>
+        <div class="lg:col-span-7 min-w-0" data-scroll-3d>
     {% endif %}
 
           <!-- Dynamic Surface Card -->
-          <div class="contact-surface-card rounded-[2rem] p-6 sm:p-9">
+          <div class="contact-surface-card multiverse-rim rounded-2xl p-6 sm:p-9">
             <div
               id="contact-form-status"
               role="alert"
               class="hidden mb-5 rounded-xl border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-xs sm:text-sm font-medium text-rose-200"
             ></div>
 
-            <form id="dynamic-contact-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form id="dynamic-contact-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {% csrf_token %}
               {% for fld in contact.fields %}
                 <div class="{% if fld.column_span == 'full' or fld.field_type == 'textarea' or fld.field_type == 'checkbox' %}sm:col-span-2{% endif %}">
@@ -924,7 +874,7 @@
                       </span>
                     </label>
                   {% else %}
-                    <label for="field-{{ fld.field_key }}" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="field-{{ fld.field_key }}" class="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">
                       {{ fld.label }}
                       {% if fld.is_required %}<span class="text-cyan-400">*</span>{% endif %}
                     </label>
@@ -933,7 +883,7 @@
                       <textarea
                         id="field-{{ fld.field_key }}"
                         name="{{ fld.field_key }}"
-                        rows="4"
+                        rows="3"
                         placeholder="{{ fld.placeholder }}"
                         {% if fld.is_required %}required{% endif %}
                         class="contact-input resize-y"
@@ -970,7 +920,7 @@
                 </div>
               {% endfor %}
 
-              <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="sm:col-span-2 pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <button
                   type="submit"
                   class="contact-accent-btn inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm shadow-xl"
@@ -1008,12 +958,15 @@
       </div>
     {% elif contact.layout_style == 'asymmetric_dock' %}
         </div>
-        <div class="lg:col-span-5 lg:order-1 space-y-6" data-reveal-3d>
-          <span class="section-badge">{{ contact.section_badge }}</span>
+        <div class="lg:col-span-5 lg:order-1 min-w-0 space-y-6" data-scroll-3d>
+          <div class="chapter-eyebrow">
+            <span class="chapter-eyebrow-line"></span>
+            <span>08 // {{ contact.section_badge }}</span>
+          </div>
           <h2 class="font-display-tight text-3xl sm:text-4xl font-bold text-white">{{ contact.heading }}</h2>
           <p class="text-sm text-slate-300">{{ contact.subheading }}</p>
           {% if contact.show_direct_channels %}
-            <div class="glass-panel rounded-3xl p-6 space-y-3 text-sm">
+            <div class="glass-panel rounded-2xl p-6 space-y-3 text-sm">
               <div class="text-emerald-300 font-semibold text-xs">{{ contact.availability_status }}</div>
               <div class="text-white font-semibold">{{ contact.direct_email }}</div>
               <div class="text-slate-400">{{ contact.office_location }}</div>
@@ -1030,26 +983,28 @@
 {% endif %}
 {% endwith %}
 
+{{ portfolio_json|json_script:"portfolio-data" }}
+{% endblock %}
+
+{% block modals %}
 <!-- Project Case Study Inspector Modal -->
 <div
   id="project-modal"
   role="dialog"
   aria-modal="true"
   aria-label="Project Case Study Details"
-  class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md"
+  class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-lg"
 >
-  <div class="glass-panel relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl">
+  <div class="glass-panel multiverse-rim relative max-h-[88vh] w-full max-w-2xl overflow-y-auto overflow-x-hidden rounded-2xl p-6 sm:p-8 shadow-2xl">
     <button
       id="project-modal-close"
       type="button"
       aria-label="Close modal"
-      class="sticky top-0 float-right flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-slate-900 text-slate-300 hover:text-white"
+      class="sticky top-0 float-right flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-slate-950 text-slate-300 hover:text-white"
     >
       ✕
     </button>
     <div id="project-modal-body" class="clear-both"></div>
   </div>
 </div>
-
-{{ portfolio_json|json_script:"portfolio-data" }}
 {% endblock %}

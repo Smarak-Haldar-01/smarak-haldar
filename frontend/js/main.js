@@ -74,27 +74,28 @@ function initScrollAndParallax() {
     });
   });
 
-  // 3D depth card & section reveals on scroll
-  document.querySelectorAll('[data-reveal-3d]').forEach((el, idx) => {
+  // Scrubbed 3D perspective depth transforms directly tied to scroll position
+  document.querySelectorAll('[data-scroll-3d]').forEach((el) => {
     gsap.fromTo(
       el,
       {
-        opacity: 0,
-        y: 44,
-        rotateX: 7,
-        transformPerspective: 1100,
+        opacity: 0.2,
+        y: 52,
+        rotateX: 11,
+        scale: 0.95,
+        transformPerspective: 1200,
       },
       {
         opacity: 1,
         y: 0,
         rotateX: 0,
-        duration: 0.85,
-        delay: Math.min(0.24, (idx % 3) * 0.08),
-        ease: 'power3.out',
+        scale: 1,
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 86%',
-          once: true,
+          start: 'top 95%',
+          end: 'top 54%',
+          scrub: 0.75,
         },
       }
     );
@@ -181,10 +182,11 @@ function initHeaderAndNavigation() {
   window.addEventListener('scroll', updateScrollChrome, { passive: true });
   updateScrollChrome();
 
-  // Scroll Spy highlighting active navigation anchor
+  // Scroll Spy highlighting active navigation anchor & right-edge coordinate rail
   const navLinks = document.querySelectorAll('[data-nav-anchor]');
+  const railLinks = document.querySelectorAll('[data-rail-anchor]');
   const sections = document.querySelectorAll('section[id]');
-  if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+  if ('IntersectionObserver' in window && sections.length) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -195,6 +197,17 @@ function initHeaderAndNavigation() {
             const active = href === id || href === `/${id}`;
             link.classList.toggle('text-cyan-300', active);
             link.classList.toggle('bg-white/[0.06]', active);
+          });
+          railLinks.forEach((rail) => {
+            const active = rail.dataset.railAnchor === id;
+            const dot = rail.querySelector('.rail-dot');
+            rail.classList.toggle('text-cyan-300', active);
+            if (dot) {
+              dot.classList.toggle('bg-cyan-400', active);
+              dot.classList.toggle('border-cyan-300', active);
+              dot.classList.toggle('scale-150', active);
+              dot.classList.toggle('shadow-[0_0_12px_#22d3ee]', active);
+            }
           });
         });
       },

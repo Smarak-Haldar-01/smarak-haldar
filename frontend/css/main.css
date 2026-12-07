@@ -7,14 +7,15 @@
     --aethereal-cyan: #22d3ee;
     --aethereal-indigo: #6366f1;
     --aethereal-violet: #a855f7;
+    --aethereal-amber: #f59e0b;
     --contact-accent: #22d3ee;
-    --contact-accent-2: #6366f1;
+    --contact-accent-2: #a855f7;
   }
 
   html {
     scroll-behavior: auto;
-    background-color: #03050a;
-    color: #f1f5f9;
+    background-color: #020308;
+    color: #f8fafc;
     color-scheme: dark;
     overflow-x: clip;
     max-width: 100%;
@@ -22,7 +23,7 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #03050a;
+    background-color: transparent !important;
     overflow-x: clip;
     max-width: 100%;
     -webkit-font-smoothing: antialiased;
@@ -30,35 +31,44 @@
   }
 
   main {
+    position: relative;
+    z-index: 10;
     overflow-x: clip;
     max-width: 100%;
   }
 
   ::selection {
-    background: rgba(34, 211, 238, 0.28);
+    background: rgba(168, 85, 247, 0.32);
     color: #ffffff;
   }
 }
 
 @layer components {
   .font-display-tight {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Syne', 'Space Grotesk', system-ui, sans-serif;
     letter-spacing: -0.03em;
   }
 
-  /* Ultra-Graphics Frosted Spatial Glass Surface */
+  .font-serif-accent {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Ultra-Translucent Spatial Glass (lets the live 3D WebGL Multiverse shine through!) */
   .glass-panel {
     position: relative;
     background: linear-gradient(
-      145deg,
-      rgba(15, 23, 42, 0.72) 0%,
-      rgba(7, 11, 22, 0.84) 100%
+      148deg,
+      rgba(10, 14, 28, 0.56) 0%,
+      rgba(4, 6, 15, 0.68) 100%
     );
-    backdrop-filter: blur(22px) saturate(155%);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
-    border: 1px solid rgba(255, 255, 255, 0.085);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     box-shadow:
-      0 24px 60px -20px rgba(0, 0, 0, 0.75),
+      0 26px 65px -24px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
   }
 
@@ -70,14 +80,47 @@
   }
 
   .glass-panel-hover:hover {
-    border-color: rgba(34, 211, 238, 0.32);
+    border-color: rgba(168, 85, 247, 0.42);
     box-shadow:
-      0 32px 72px -22px rgba(2, 6, 23, 0.9),
-      0 0 42px -14px rgba(34, 211, 238, 0.24),
+      0 32px 72px -22px rgba(2, 6, 23, 0.92),
+      0 0 44px -12px rgba(34, 211, 238, 0.22),
+      0 0 60px -18px rgba(168, 85, 247, 0.25),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
   }
 
-  /* Mouse-tracked radial spotlight overlay */
+  /* Prismatic Iridescent Border Rim */
+  .multiverse-rim {
+    position: relative;
+  }
+
+  .multiverse-rim::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      125deg,
+      rgba(34, 211, 238, 0.55),
+      rgba(168, 85, 247, 0.38),
+      rgba(245, 158, 11, 0.35),
+      rgba(99, 102, 241, 0.45)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.48;
+    transition: opacity 0.35s ease;
+  }
+
+  .multiverse-rim:hover::after {
+    opacity: 0.95;
+  }
+
+  /* Holographic Foil Cursor Reflection */
   .spotlight-card {
     position: relative;
     overflow: hidden;
@@ -91,10 +134,11 @@
     opacity: 0;
     transition: opacity 0.35s ease;
     background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
+      460px circle at var(--mx, 50%) var(--my, 50%),
       rgba(34, 211, 238, 0.14),
-      rgba(99, 102, 241, 0.05) 42%,
-      transparent 75%
+      rgba(168, 85, 247, 0.1) 36%,
+      rgba(245, 158, 11, 0.04) 56%,
+      transparent 78%
     );
     z-index: 1;
   }
@@ -103,75 +147,127 @@
     opacity: 1;
   }
 
-  /* Kinetic Gradient Text */
+  /* Prismatic Multiverse Typography Gradient */
   .text-gradient-aethereal {
     background: linear-gradient(
-      120deg,
-      #f8fafc 0%,
-      #22d3ee 32%,
-      #818cf8 68%,
-      #c084fc 100%
+      115deg,
+      #ffffff 0%,
+      #22d3ee 24%,
+      #a855f7 52%,
+      #f59e0b 78%,
+      #38bdf8 100%
     );
-    background-size: 200% auto;
+    background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gradientFlow 7s ease-in-out infinite;
+    animation: gradientFlow 8s ease-in-out infinite;
   }
 
-  .section-badge {
-    @apply inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300;
+  .chapter-eyebrow {
+    @apply inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-slate-400;
+  }
+
+  .chapter-eyebrow-line {
+    @apply inline-block h-px w-8 bg-gradient-to-r from-cyan-400 via-purple-400 to-transparent;
   }
 
   .skill-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-white;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-purple-400/50 hover:bg-purple-400/10 hover:text-white;
+  }
+
+  .portal-cta-btn {
+    @apply relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-cyan-300/40 bg-slate-950/75 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-400/70;
+    box-shadow: 0 0 32px -10px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .portal-cta-btn:hover {
+    box-shadow: 0 0 42px -6px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
 }
 
-/* Cosmic Mesh + Grain Backdrop */
+/* Deep Cosmic Nebula Backdrop + Subtle Perspective Grid */
 .cosmic-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -3;
+  z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 50% at 18% 12%, rgba(34, 211, 238, 0.13), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 85% 22%, rgba(99, 102, 241, 0.15), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 88%, rgba(168, 85, 247, 0.11), transparent 70%),
-    linear-gradient(180deg, #03050a 0%, #050914 50%, #03050a 100%);
+    radial-gradient(ellipse 68% 52% at 15% 15%, rgba(34, 211, 238, 0.09), transparent 72%),
+    radial-gradient(ellipse 58% 48% at 85% 24%, rgba(168, 85, 247, 0.11), transparent 70%),
+    radial-gradient(ellipse 62% 52% at 45% 88%, rgba(245, 158, 11, 0.06), transparent 72%),
+    linear-gradient(180deg, #020308 0%, #040610 50%, #020308 100%);
 }
 
 .cosmic-grid-overlay {
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: 1;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 35%, transparent 100%);
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 25%, transparent 100%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chamfered Cyber-Monolith Portrait Clip */
+.chamfer-frame {
+  clip-path: polygon(
+    0 22px,
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%
+  );
 }
 
 /* 3D Perspective Containers */
 .perspective-stage {
-  perspective: 1400px;
+  perspective: 1600px;
 }
 
 .preserve-3d {
   transform-style: preserve-3d;
 }
 
-/* 3D Hero Portrait Frame */
 .hero-3d-frame {
   transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .hero-3d-float-badge {
-  transform: translateZ(42px);
+  transform: translateZ(46px);
+}
+
+/* Quantum Astrolabe SVG Dial Animation */
+.astrolabe-spin-slow {
+  animation: astrolabeSpin 48s linear infinite;
+}
+
+.astrolabe-spin-reverse {
+  animation: astrolabeSpinReverse 34s linear infinite;
+}
+
+@keyframes astrolabeSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes astrolabeSpinReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
 }
 
 /* Rotational / Revolutional Skills Arena */
@@ -190,15 +286,15 @@
   left: 50%;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  border: 1px dashed rgba(148, 163, 184, 0.22);
-  box-shadow: inset 0 0 30px rgba(34, 211, 238, 0.04);
+  border: 1px dashed rgba(168, 85, 247, 0.24);
+  box-shadow: inset 0 0 36px rgba(34, 211, 238, 0.05);
   pointer-events: none;
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .orbit-track.is-highlighted {
-  border-color: rgba(34, 211, 238, 0.5);
-  box-shadow: 0 0 25px rgba(34, 211, 238, 0.14), inset 0 0 30px rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.2), inset 0 0 32px rgba(168, 85, 247, 0.14);
 }
 
 .orbit-node {
@@ -216,8 +312,8 @@
   gap: 0.4rem;
   padding: 0.36rem 0.68rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 13, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 8, 20, 0.88);
   backdrop-filter: blur(12px);
   color: #e2e8f0;
   font-size: 0.72rem;
@@ -235,9 +331,10 @@
 
 @media (max-width: 639px) {
   .orbit-node-btn {
-    padding: 0.32rem 0.56rem;
-    font-size: 0.68rem;
-    gap: 0.3rem;
+    padding: 0.22rem 0.48rem;
+    font-size: 0.62rem;
+    gap: 0.25rem;
+    line-height: 1.1;
   }
 }
 
@@ -245,7 +342,7 @@
 .orbit-node-btn:focus-visible {
   transform: scale(1.1);
   border-color: var(--node-color, #22d3ee);
-  background: rgba(15, 23, 42, 0.98);
+  background: rgba(12, 18, 36, 0.98);
   box-shadow: 0 0 24px -4px var(--node-color, #22d3ee);
   outline: none;
 }
@@ -254,19 +351,19 @@
   transform: scale(1.12);
   border-color: var(--node-color, #22d3ee);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.96));
-  box-shadow: 0 0 28px -2px var(--node-color, #22d3ee);
+  box-shadow: 0 0 30px -2px var(--node-color, #22d3ee);
   color: #ffffff;
 }
 
 .orbit-node-btn.is-dimmed {
-  opacity: 0.25;
+  opacity: 0.24;
   transform: scale(0.88);
 }
 
-/* Family 3D Card Shuffle Deck */
+/* Family 3D Dimensional Card Shuffle Deck */
 .family-deck-stage {
   position: relative;
-  perspective: 1500px;
+  perspective: 1600px;
   min-height: 450px;
   touch-action: pan-y;
   user-select: none;
@@ -327,46 +424,46 @@
 /* Dynamic Backend Contact Theme Presets */
 [data-contact-theme='aethereal_cyan'] {
   --contact-accent: #22d3ee;
-  --contact-accent-2: #6366f1;
-  --contact-glow: rgba(34, 211, 238, 0.22);
+  --contact-accent-2: #a855f7;
+  --contact-glow: rgba(34, 211, 238, 0.24);
 }
 
 [data-contact-theme='aurora_violet'] {
   --contact-accent: #a855f7;
   --contact-accent-2: #10b981;
-  --contact-glow: rgba(168, 85, 247, 0.24);
+  --contact-glow: rgba(168, 85, 247, 0.26);
 }
 
 [data-contact-theme='solar_amber'] {
   --contact-accent: #f59e0b;
   --contact-accent-2: #f43f5e;
-  --contact-glow: rgba(245, 158, 11, 0.22);
+  --contact-glow: rgba(245, 158, 11, 0.24);
 }
 
 [data-contact-theme='platinum_slate'] {
   --contact-accent: #e2e8f0;
   --contact-accent-2: #94a3b8;
-  --contact-glow: rgba(226, 232, 240, 0.16);
+  --contact-glow: rgba(226, 232, 240, 0.18);
 }
 
 [data-contact-surface='glassmorphism'] .contact-surface-card {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(7, 11, 22, 0.85));
-  backdrop-filter: blur(24px) saturate(160%);
+  background: linear-gradient(145deg, rgba(10, 14, 28, 0.62), rgba(4, 6, 15, 0.78));
+  backdrop-filter: blur(22px) saturate(155%);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 28px 70px -22px var(--contact-glow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 [data-contact-surface='obsidian_bordered'] .contact-surface-card {
-  background: #060911;
-  border: 1px solid color-mix(in srgb, var(--contact-accent) 42%, rgba(255, 255, 255, 0.08));
+  background: rgba(4, 6, 14, 0.85);
+  border: 1px solid color-mix(in srgb, var(--contact-accent) 48%, rgba(255, 255, 255, 0.08));
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 25px 60px -15px rgba(0, 0, 0, 0.85);
 }
 
 [data-contact-surface='elevated_mesh'] .contact-surface-card {
   background:
     radial-gradient(circle at 12% 10%, var(--contact-glow), transparent 52%),
-    radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.16), transparent 55%),
-    rgba(9, 14, 28, 0.92);
+    radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.16), transparent 55%),
+    rgba(6, 9, 20, 0.82);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 30px 80px -24px var(--contact-glow);
@@ -386,12 +483,17 @@
 }
 
 .contact-input {
-  @apply w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder-slate-500 transition-all focus:outline-none;
+  @apply w-full rounded-none border-0 border-b border-white/15 bg-transparent px-1 py-3 text-sm text-white placeholder-slate-500 transition-all focus:outline-none;
 }
 
 .contact-input:focus {
-  border-color: var(--contact-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--contact-accent) 22%, transparent);
+  border-bottom-color: var(--contact-accent);
+  box-shadow: 0 4px 12px -6px var(--contact-glow);
+}
+
+select.contact-input option {
+  background-color: #070b14;
+  color: #f8fafc;
 }
 
 @keyframes gradientFlow {
@@ -404,7 +506,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text-gradient-aethereal {
+  .text-gradient-aethereal,
+  .astrolabe-spin-slow,
+  .astrolabe-spin-reverse {
     animation: none;
   }
   .family-card,

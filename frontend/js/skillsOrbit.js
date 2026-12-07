@@ -450,17 +450,15 @@ export function initSkillsOrbit(skills = []) {
 
   // Responsive Orbital Layout Math
   let arenaSize = arena.clientWidth || 460;
-  const radiusRatios = { 1: 0.21, 2: 0.31, 3: 0.40 };
-  const tiltY = 0.88;
+  const getRadiusRatios = () =>
+    arenaSize < 440 ? { 1: 0.20, 2: 0.315, 3: 0.425 } : { 1: 0.19, 2: 0.285, 3: 0.375 };
+  const tiltY = 0.94;
 
   const updateArenaSize = () => {
     arenaSize = arena.clientWidth || 460;
+    const ratios = getRadiusRatios();
     const tracks = arena.querySelectorAll('.orbit-track');
-    const diameterRatios = [
-      radiusRatios[1] * 2,
-      radiusRatios[2] * 2,
-      radiusRatios[3] * 2,
-    ];
+    const diameterRatios = [ratios[1] * 2, ratios[2] * 2, ratios[3] * 2];
     tracks.forEach((tr, i) => {
       const px = Math.round(arenaSize * diameterRatios[i]);
       tr.style.width = `${px}px`;
@@ -492,9 +490,10 @@ export function initSkillsOrbit(skills = []) {
       ringAngles[r] += dt * ringSpeeds[r] * speedFactor;
     });
 
+    const ratios = getRadiusRatios();
     nodeEntries.forEach(({ ringNum, basePhase, wrapper }) => {
       const angle = ringAngles[ringNum] + basePhase;
-      const radius = arenaSize * (radiusRatios[ringNum] || 0.31);
+      const radius = arenaSize * (ratios[ringNum] || 0.285);
       const x = Math.cos(angle) * radius;
       const y = Math.sin(angle) * radius * tiltY;
       const depthScale = 0.92 + ((Math.sin(angle) + 1) * 0.5) * 0.14;
