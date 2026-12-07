@@ -188,7 +188,7 @@ class HeroIntro(models.Model):
     )
     profile_image = models.ImageField(upload_to='intro/', blank=True, null=True)
     company_name = models.CharField(max_length=120, default='Aethereal Logic Technologies')
-    company_url = models.URLField(blank=True, default='https://aethereallogic.com')
+    company_url = models.URLField(blank=True, default='https://aethereal-logic.com')
     location_text = models.CharField(max_length=120, default='Bengaluru, India · Global')
     availability_badge = models.CharField(
         max_length=100,
@@ -535,7 +535,7 @@ class ContactFormConfig(models.Model):
         default='Open for Strategic Partnerships & Enterprise Briefings',
     )
     response_sla = models.CharField(max_length=80, default='Typically responds within 24 hours')
-    direct_email = models.EmailField(default='smarak@aethereallogic.com')
+    direct_email = models.EmailField(default='smarak@aethereal-logic.com')
     office_location = models.CharField(max_length=120, default='Aethereal Logic HQ · Bengaluru, India')
     booking_url = models.URLField(blank=True)
     show_direct_channels = models.BooleanField(default=True)

@@ -13,7 +13,7 @@ class PortfolioSuiteTests(TestCase):
         User = get_user_model()
         cls.superuser = User.objects.create_superuser(
             username='test_admin',
-            email='admin@aethereallogic.com',
+            email='admin@aethereal-logic.com',
             password='StrongTestPassword!99',
         )
 

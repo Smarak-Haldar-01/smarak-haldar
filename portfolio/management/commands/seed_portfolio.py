@@ -240,10 +240,10 @@ class Command(BaseCommand):
         # 3. Social Links
         social_specs = [
             ('linkedin', 'LinkedIn', 'https://www.linkedin.com/', '/in/smarak-haldar', True, True, 1),
-            ('website', 'Aethereal Logic', 'https://aethereallogic.com', 'aethereallogic.com', True, True, 2),
+            ('website', 'Aethereal Logic', 'https://aethereal-logic.com', 'aethereal-logic.com', True, True, 2),
             ('github', 'GitHub', 'https://github.com/', '@smarakhaldar', True, True, 3),
             ('x', 'X / Twitter', 'https://x.com/', '@smarakhaldar', False, True, 4),
-            ('email', 'Email', 'mailto:smarak@aethereallogic.com', 'smarak@aethereallogic.com', True, True, 5),
+            ('email', 'Email', 'mailto:smarak@aethereal-logic.com', 'smarak@aethereal-logic.com', True, True, 5),
         ]
         for platform, label, url, handle, hero_flag, footer_flag, order in social_specs:
             SocialLink.objects.update_or_create(
@@ -290,7 +290,7 @@ class Command(BaseCommand):
                     'high-throughput cloud infrastructure, and human-aligned enterprise products.'
                 ),
                 'company_name': 'Aethereal Logic Technologies',
-                'company_url': 'https://aethereallogic.com',
+                'company_url': 'https://aethereal-logic.com',
                 'location_text': 'Bengaluru, India · Global Delivery',
                 'availability_badge': 'Leading Aethereal Logic Technologies · Open to Strategic Briefings',
                 'primary_cta_label': 'Explore Career Trajectory',
@@ -374,7 +374,7 @@ class Command(BaseCommand):
                 'title': 'Chief Executive Officer & Founder',
                 'employment_type': 'Founder & Full-time',
                 'company_name': 'Aethereal Logic Technologies',
-                'company_url': 'https://aethereallogic.com',
+                'company_url': 'https://aethereal-logic.com',
                 'location': 'Bengaluru, Karnataka, India',
                 'location_type': 'Hybrid',
                 'start_month': 4,
@@ -392,7 +392,7 @@ class Command(BaseCommand):
                     'Built and mentored high-ownership engineering, applied ML, and product design teams.'
                 ),
                 'media_title': 'Aethereal Logic Executive Overview',
-                'media_url': 'https://aethereallogic.com',
+                'media_url': 'https://aethereal-logic.com',
                 'skills': ['Executive Leadership', 'Agentic AI & LLMs', 'System Architecture', 'Product Strategy', 'Venture & GTM', 'Python & Django'],
                 'logo_colors': ('#22d3ee', '#6366f1', 'ALT'),
                 'order': 1,
@@ -569,7 +569,7 @@ class Command(BaseCommand):
                 'is_current': True,
                 'associated_career': career_objs[0],
                 'associated_education': None,
-                'project_url': 'https://aethereallogic.com',
+                'project_url': 'https://aethereal-logic.com',
                 'source_url': '',
                 'contributors': 'Smarak Haldar (Chief Architect), Aethereal Core AI Group',
                 'impact_metric': '4.2x Operational Throughput · SOC2-Ready Auditability',
@@ -592,7 +592,7 @@ class Command(BaseCommand):
                 'is_current': False,
                 'associated_career': career_objs[0],
                 'associated_education': None,
-                'project_url': 'https://aethereallogic.com',
+                'project_url': 'https://aethereal-logic.com',
                 'source_url': '',
                 'contributors': 'Smarak Haldar, Cloud Reliability Engineering Team',
                 'impact_metric': '68% Faster Mean-Time-to-Resolution (MTTR)',
@@ -833,7 +833,7 @@ class Command(BaseCommand):
                 ),
                 'availability_status': 'Active · Accepting Q1/Q2 Strategic Briefings',
                 'response_sla': 'Executive desk responds within 24 hours',
-                'direct_email': 'smarak@aethereallogic.com',
+                'direct_email': 'smarak@aethereal-logic.com',
                 'office_location': 'Aethereal Logic Technologies HQ · Bengaluru, India',
                 'booking_url': '',
                 'show_direct_channels': True,
