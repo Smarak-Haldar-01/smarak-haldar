@@ -51,7 +51,7 @@ export function initFamilyShuffle(members = []) {
       bgEcho.alt = '';
       bgEcho.setAttribute('aria-hidden', 'true');
       bgEcho.draggable = false;
-      bgEcho.className = 'pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl';
+      bgEcho.className = 'pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-15 blur-3xl';
       imgWrap.appendChild(bgEcho);
 
       const img = document.createElement('img');

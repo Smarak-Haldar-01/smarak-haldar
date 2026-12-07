@@ -49,8 +49,8 @@ const PORTAL_FRAGMENT_SHADER = /* glsl */ `
     vec3 col = mix(uColorA, uColorB, wave);
     col = mix(col, uColorC, shift * 0.65);
 
-    float alpha = clamp(fresnel * 0.92 + 0.08 * wave, 0.08, 0.92);
-    gl_FragColor = vec4(col * (0.75 + fresnel * 1.35), alpha);
+    float alpha = clamp(fresnel * 0.68 + 0.05 * wave, 0.05, 0.62);
+    gl_FragColor = vec4(col * (0.52 + fresnel * 0.95), alpha);
   }
 `;
 
@@ -244,7 +244,7 @@ export function initScene3D(canvasEl, config = {}) {
   };
 
   const singularityGroup = new THREE.Group();
-  singularityGroup.position.set(window.innerWidth < 768 ? 0 : 3.2, 0.2, 1.5);
+  singularityGroup.position.set(window.innerWidth < 768 ? 0 : 5.2, 0.3, -1.5);
   scene.add(singularityGroup);
 
   const shaderMat = new THREE.ShaderMaterial({
@@ -435,7 +435,7 @@ export function initScene3D(canvasEl, config = {}) {
     camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
     camera.updateProjectionMatrix();
     starUniforms.uPixelRatio.value = pr;
-    singularityGroup.position.x = compact ? 0 : 3.2;
+    singularityGroup.position.x = compact ? 0 : 5.2;
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });

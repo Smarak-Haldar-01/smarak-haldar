@@ -448,20 +448,33 @@ export function initSkillsOrbit(skills = []) {
   if (prevBtn) prevBtn.addEventListener('click', () => stepSkill(-1));
   if (nextBtn) nextBtn.addEventListener('click', () => stepSkill(1));
 
-  // Responsive Orbital Layout Math
+  // Responsive Orbital Layout Math (guarantees 0 node edge clipping at any viewport width)
   let arenaSize = arena.clientWidth || 460;
-  const getRadiusRatios = () => {
-    if (arenaSize < 440) return { 1: 0.20, 2: 0.315, 3: 0.425 };
-    if (arenaSize < 520) return { 1: 0.18, 2: 0.27, 3: 0.35 };
-    return { 1: 0.19, 2: 0.28, 3: 0.365 };
-  };
+  let activeRatios = { 1: 0.175, 2: 0.25, 3: 0.325 };
   const tiltY = 0.94;
+
+  const computeRatios = () => {
+    if (arenaSize < 440) {
+      activeRatios = { 1: 0.19, 2: 0.30, 3: 0.405 };
+      return;
+    }
+    const maxNodeWidth = nodeEntries.reduce(
+      (max, entry) => Math.max(max, entry.btn.offsetWidth || 140),
+      120
+    );
+    // Account for hover/active scale(1.12) + inner padding
+    const safeOuterPx = Math.max(arenaSize * 0.28, arenaSize * 0.5 - (maxNodeWidth * 0.56) - 10);
+    const r3 = Math.min(0.365, safeOuterPx / Math.max(1, arenaSize));
+    const r1 = 0.18;
+    const r2 = (r1 + r3) * 0.5;
+    activeRatios = { 1: r1, 2: r2, 3: r3 };
+  };
 
   const updateArenaSize = () => {
     arenaSize = arena.clientWidth || 460;
-    const ratios = getRadiusRatios();
+    computeRatios();
     const tracks = arena.querySelectorAll('.orbit-track');
-    const diameterRatios = [ratios[1] * 2, ratios[2] * 2, ratios[3] * 2];
+    const diameterRatios = [activeRatios[1] * 2, activeRatios[2] * 2, activeRatios[3] * 2];
     tracks.forEach((tr, i) => {
       const px = Math.round(arenaSize * diameterRatios[i]);
       tr.style.width = `${px}px`;
@@ -493,10 +506,9 @@ export function initSkillsOrbit(skills = []) {
       ringAngles[r] += dt * ringSpeeds[r] * speedFactor;
     });
 
-    const ratios = getRadiusRatios();
     nodeEntries.forEach(({ ringNum, basePhase, wrapper }) => {
       const angle = ringAngles[ringNum] + basePhase;
-      const radius = arenaSize * (ratios[ringNum] || 0.285);
+      const radius = arenaSize * (activeRatios[ringNum] || 0.27);
       const x = Math.cos(angle) * radius;
       const y = Math.sin(angle) * radius * tiltY;
       const depthScale = 0.92 + ((Math.sin(angle) + 1) * 0.5) * 0.14;

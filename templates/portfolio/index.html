@@ -9,17 +9,17 @@
     {% with intro=portfolio.intro %}
     <div class="grid items-center gap-12 lg:grid-cols-12">
       <!-- Left: Editorial Multiverse Typography -->
-      <div class="lg:col-span-7 min-w-0 space-y-6" data-parallax-speed="0.08">
+      <div class="lg:col-span-7 min-w-0 space-y-6 rounded-3xl border border-white/[0.07] bg-obsidian-950/65 p-6 sm:p-8 backdrop-blur-xl shadow-2xl" data-parallax-speed="0.08">
         <div class="chapter-eyebrow">
           <span class="chapter-eyebrow-line"></span>
           <span>01 // {{ intro.eyebrow_badge|default:"CEO & Founder · Aethereal Logic Technologies" }}</span>
         </div>
 
-        <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300/80">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
           {{ intro.greeting_kicker }}
         </p>
 
-        <h1 class="font-display-tight text-4xl sm:text-5xl lg:text-6xl xl:text-[4.35rem] font-extrabold leading-[1.03] text-white">
+        <h1 class="font-display-tight text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold leading-[1.03] text-white">
           {{ intro.headline_prefix }}
           <span class="font-serif-accent text-gradient-aethereal block sm:inline font-normal text-[1.12em]">
             {{ intro.headline_accent }}
@@ -27,11 +27,11 @@
           <span class="block text-slate-100">{{ intro.headline_suffix }}</span>
         </h1>
 
-        <div class="max-w-2xl space-y-2 border-l border-purple-400/35 pl-5">
+        <div class="max-w-2xl space-y-2 border-l-2 border-purple-400/50 pl-5">
           <div class="text-sm sm:text-base font-semibold text-white">
-            {{ intro.full_name }} <span class="text-slate-400 font-normal">— {{ intro.executive_title }}</span>
+            {{ intro.full_name }} <span class="text-slate-200 font-normal">— {{ intro.executive_title }}</span>
           </div>
-          <p class="text-sm sm:text-base leading-relaxed text-slate-300/90">
+          <p class="text-sm sm:text-base leading-relaxed text-slate-100">
             {{ intro.summary_bio }}
           </p>
         </div>
@@ -44,7 +44,7 @@
           </a>
           <a
             href="{{ intro.secondary_cta_url|default:'#contact' }}"
-            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-md transition-all hover:border-purple-400/50 hover:text-white"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/80 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-purple-400/60"
           >
             {{ intro.secondary_cta_label|default:"Contact Smarak" }}
           </a>
@@ -53,7 +53,7 @@
               href="{{ intro.resume_url }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-mono text-xs uppercase tracking-wider text-slate-400 hover:text-cyan-300 px-2 py-2"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-100 hover:border-cyan-400/50 hover:text-cyan-300"
             >
               Dossier ↗
             </a>
@@ -61,15 +61,15 @@
         </div>
 
         {% if hero_socials %}
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-mono">
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs font-mono">
             {% for soc in hero_socials %}
               <a
                 href="{{ soc.url }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-slate-400 transition-colors hover:text-cyan-300"
+                class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 px-3.5 py-1.5 text-slate-100 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
               >
-                {{ soc.label }}{% if soc.handle %} <span class="text-slate-600">({{ soc.handle }})</span>{% endif %}
+                <span class="font-semibold">{{ soc.label }}</span>{% if soc.handle %} <span class="text-cyan-300/85">{{ soc.handle }}</span>{% endif %}
               </a>
             {% endfor %}
           </div>
@@ -90,18 +90,18 @@
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
             </div>
 
-            <div class="relative flex h-72 sm:h-80 w-full items-center justify-center overflow-hidden bg-slate-950/95 p-3">
+            <div class="relative flex h-80 sm:h-96 w-full items-center justify-center overflow-hidden bg-slate-950/95 p-3">
               {% if intro.profile_image_url %}
                 <img
                   src="{{ intro.profile_image_url }}"
                   alt=""
                   aria-hidden="true"
-                  class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl"
+                  class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-15 blur-3xl"
                 />
                 <img
                   src="{{ intro.profile_image_url }}"
                   alt="{{ intro.full_name }}"
-                  class="relative z-10 max-h-full max-w-full h-auto w-auto object-contain rounded-lg"
+                  class="relative z-10 max-h-full max-w-full h-auto w-auto object-contain rounded-xl shadow-2xl"
                 />
               {% else %}
                 <div class="flex h-full w-full items-center justify-center font-display-tight text-6xl font-bold text-cyan-300">
@@ -204,16 +204,18 @@
               ></span>
 
               <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div class="flex items-start gap-4">
+                <div class="flex items-start gap-4 min-w-0 flex-1">
                   {% if job.company_logo_url %}
-                    <img
-                      src="{{ job.company_logo_url }}"
-                      alt="{{ job.company_name }}"
-                      loading="lazy"
-                      class="h-12 w-12 shrink-0 rounded-xl border border-white/15 object-contain p-1.5 bg-slate-950/90"
-                    />
+                    <div class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-slate-900/90 p-1">
+                      <img
+                        src="{{ job.company_logo_url }}"
+                        alt="{{ job.company_name }}"
+                        loading="lazy"
+                        class="max-h-full max-w-full h-auto w-auto object-contain rounded-lg"
+                      />
+                    </div>
                   {% endif %}
-                  <div>
+                  <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
                       <h3 class="font-display-tight text-xl sm:text-2xl font-bold text-white">
                         {{ job.title }}
@@ -330,16 +332,18 @@
           class="glass-panel glass-panel-hover spotlight-card multiverse-rim tilt-3d-target flex flex-col justify-between rounded-2xl p-6 sm:p-8"
         >
           <div>
-            <div class="flex items-start gap-4">
+            <div class="flex items-start gap-4 min-w-0">
               {% if edu.school_logo_url %}
-                <img
-                  src="{{ edu.school_logo_url }}"
-                  alt="{{ edu.school_name }}"
-                  loading="lazy"
-                  class="h-14 w-14 shrink-0 rounded-xl border border-white/15 object-contain p-1.5 bg-slate-950/90"
-                />
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-slate-900/90 p-1">
+                  <img
+                    src="{{ edu.school_logo_url }}"
+                    alt="{{ edu.school_name }}"
+                    loading="lazy"
+                    class="max-h-full max-w-full h-auto w-auto object-contain rounded-lg"
+                  />
+                </div>
               {% endif %}
-              <div>
+              <div class="min-w-0 flex-1">
                 <h3 class="font-display-tight text-xl font-bold text-white leading-snug">
                   {{ edu.school_name }}
                 </h3>
@@ -561,7 +565,7 @@
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
-                class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl"
+                class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-15 blur-3xl"
               />
               <img
                 src="{{ proj.thumbnail_url }}"

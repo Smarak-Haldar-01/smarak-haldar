@@ -32,7 +32,7 @@ def _image_preview(image_field, label='Preview', rounded=False):
         return '—'
     radius = '50%' if rounded else '8px'
     return format_html(
-        '<img src="{}" alt="{}" style="width:44px;height:44px;object-fit:cover;border-radius:{};border:1px solid #334155;" />',
+        '<img src="{}" alt="{}" style="width:44px;height:44px;object-fit:contain;background:#0f172a;padding:2px;border-radius:{};border:1px solid #334155;" />',
         image_field.url,
         label,
         radius,
