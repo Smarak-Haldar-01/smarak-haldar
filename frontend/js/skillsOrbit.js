@@ -102,7 +102,7 @@ export function initSkillsOrbit(skills = []) {
       codeSpan.textContent = skill.short_code;
 
       const labelSpan = document.createElement('span');
-      labelSpan.className = 'hidden sm:inline max-w-[128px] truncate';
+      labelSpan.className = 'hidden sm:inline max-w-[106px] truncate';
       labelSpan.textContent = skill.name;
 
       btn.appendChild(dot);
@@ -450,8 +450,11 @@ export function initSkillsOrbit(skills = []) {
 
   // Responsive Orbital Layout Math
   let arenaSize = arena.clientWidth || 460;
-  const getRadiusRatios = () =>
-    arenaSize < 440 ? { 1: 0.20, 2: 0.315, 3: 0.425 } : { 1: 0.19, 2: 0.285, 3: 0.375 };
+  const getRadiusRatios = () => {
+    if (arenaSize < 440) return { 1: 0.20, 2: 0.315, 3: 0.425 };
+    if (arenaSize < 520) return { 1: 0.18, 2: 0.27, 3: 0.35 };
+    return { 1: 0.19, 2: 0.28, 3: 0.365 };
+  };
   const tiltY = 0.94;
 
   const updateArenaSize = () => {

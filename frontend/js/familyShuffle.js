@@ -22,41 +22,51 @@ export function initFamilyShuffle(members = []) {
   deckEl.innerHTML = '';
   const cardEls = members.map((member, memberIdx) => {
     const card = document.createElement('article');
-    card.className = 'family-card glass-panel';
+    card.className = 'family-card glass-panel flex flex-col justify-between';
     card.setAttribute('role', 'group');
     card.setAttribute('aria-label', `${member.full_name} — ${member.relationship}`);
     card.style.borderColor = `${member.accent_color || '#22d3ee'}44`;
 
-    // Media / Image Container
+    // Top badge strip (above image so faces are never covered)
+    const topStrip = document.createElement('div');
+    topStrip.className = 'shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2 border-b border-white/10 bg-slate-950/75';
+    const badge = document.createElement('span');
+    badge.className =
+      'inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-white';
+    badge.textContent = member.milestone_badge || member.relationship;
+    const hintDot = document.createElement('span');
+    hintDot.className = 'h-2 w-2 rounded-full shrink-0';
+    hintDot.style.backgroundColor = member.accent_color || '#22d3ee';
+    topStrip.appendChild(badge);
+    topStrip.appendChild(hintDot);
+    card.appendChild(topStrip);
+
+    // Media / Image Container (object-contain + blurred ambient echo so portraits & group shots fit accurately)
     const imgWrap = document.createElement('div');
-    imgWrap.className = 'relative h-[68%] w-full overflow-hidden bg-slate-900';
+    imgWrap.className = 'relative flex-1 min-h-0 w-full overflow-hidden bg-slate-950/90 flex items-center justify-center p-2.5';
 
     if (member.image_url) {
+      const bgEcho = document.createElement('img');
+      bgEcho.src = member.image_url;
+      bgEcho.alt = '';
+      bgEcho.setAttribute('aria-hidden', 'true');
+      bgEcho.draggable = false;
+      bgEcho.className = 'pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl';
+      imgWrap.appendChild(bgEcho);
+
       const img = document.createElement('img');
       img.src = member.image_url;
       img.alt = member.full_name;
       img.loading = 'lazy';
       img.draggable = false;
-      img.className = 'h-full w-full object-cover transition-transform duration-700';
+      img.className = 'relative z-10 max-h-full max-w-full h-auto w-auto object-contain rounded-xl transition-transform duration-700';
       imgWrap.appendChild(img);
     }
-
-    const gradOverlay = document.createElement('div');
-    gradOverlay.className =
-      'absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent';
-    imgWrap.appendChild(gradOverlay);
-
-    // Top badge pill
-    const badge = document.createElement('span');
-    badge.className =
-      'absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/75 backdrop-blur-md px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white';
-    badge.textContent = member.milestone_badge || member.relationship;
-    imgWrap.appendChild(badge);
 
     // Bottom info inside card
     const body = document.createElement('div');
     body.className =
-      'relative h-[32%] flex flex-col justify-between p-5 bg-gradient-to-b from-slate-950/95 to-obsidian-950';
+      'shrink-0 flex flex-col justify-between p-4 sm:p-5 border-t border-white/10 bg-gradient-to-b from-slate-950/95 to-obsidian-950';
 
     const titleWrap = document.createElement('div');
     const rel = document.createElement('p');

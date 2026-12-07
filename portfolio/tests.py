@@ -103,3 +103,18 @@ class PortfolioSuiteTests(TestCase):
     def test_pythonanywhere_proxy_and_csrf_settings_configured(self):
         self.assertEqual(settings.SECURE_PROXY_SSL_HEADER, ('HTTP_X_FORWARDED_PROTO', 'https'))
         self.assertTrue(len(settings.CSRF_TRUSTED_ORIGINS) >= 2)
+
+    def test_major_github_projects_seeded_with_links_and_non_destructive_sync(self):
+        res = Client().get('/api/portfolio/')
+        projects = res.json()['projects']
+        self.assertEqual(len(projects), 5)
+        for p in projects:
+            self.assertIn('github.com/Smarak-Haldar-01/', p['source_url'])
+        # Preserves custom project names when re-syncing
+        from portfolio.models import Project
+        escapade = Project.objects.filter(name__icontains='escapade').first()
+        escapade.tagline = 'Custom Executive Tagline'
+        escapade.save()
+        call_command('sync_github_projects')
+        escapade.refresh_from_db()
+        self.assertEqual(escapade.tagline, 'Custom Executive Tagline')

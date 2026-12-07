@@ -2,14 +2,13 @@
 Idempotent seed command populating Smarak Haldar's executive portfolio
 and generating crisp high-resolution visual assets in MEDIA_ROOT.
 """
-import math
-import os
 from pathlib import Path
 from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from portfolio.media_utils import render_studio_graphic as _render_studio_graphic
+from portfolio.management.commands.sync_github_projects import sync_github_projects_and_profile
 from portfolio.models import (
     CareerExperience,
     ContactFormConfig,
@@ -20,165 +19,11 @@ from portfolio.models import (
     HeroIntro,
     IntroMetric,
     NavigationItem,
-    Project,
     SectionMeta,
     SiteSettings,
     Skill,
     SocialLink,
 )
-
-
-def _load_font(size: int, bold: bool = False):
-    candidates = (
-        [
-            'C:/Windows/Fonts/segoeuib.ttf',
-            'C:/Windows/Fonts/arialbd.ttf',
-            '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-            '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
-        ]
-        if bold
-        else [
-            'C:/Windows/Fonts/segoeui.ttf',
-            'C:/Windows/Fonts/arial.ttf',
-            '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
-            '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
-        ]
-    )
-    for path in candidates:
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except OSError:
-                pass
-    return ImageFont.load_default()
-
-
-def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
-    h = hex_color.lstrip('#')
-    if len(h) == 6:
-        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-    return (34, 211, 238)
-
-
-def _render_studio_graphic(
-    width: int,
-    height: int,
-    primary_hex: str,
-    secondary_hex: str,
-    monogram: str,
-    subtitle: str,
-    style: str = 'orbital',
-) -> bytes:
-    """Render an anti-aliased dark obsidian glass/aurora graphic via Pillow."""
-    import io
-
-    p_rgb = _hex_to_rgb(primary_hex)
-    s_rgb = _hex_to_rgb(secondary_hex)
-
-    base = Image.new('RGBA', (width, height), (6, 10, 20, 255))
-    glow_layer = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-    g_draw = ImageDraw.Draw(glow_layer)
-
-    # Aurora radial blooms
-    g_draw.ellipse(
-        (-int(width * 0.18), -int(height * 0.22), int(width * 0.72), int(height * 0.75)),
-        fill=(*p_rgb, 115),
-    )
-    g_draw.ellipse(
-        (int(width * 0.28), int(height * 0.28), int(width * 1.18), int(height * 1.15)),
-        fill=(*s_rgb, 105),
-    )
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=max(32, width // 8)))
-    base = Image.alpha_composite(base, glow_layer)
-
-    overlay = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
-
-    # Subtle architectural grid
-    step = max(36, width // 14)
-    for x in range(0, width, step):
-        draw.line([(x, 0), (x, height)], fill=(255, 255, 255, 14), width=1)
-    for y in range(0, height, step):
-        draw.line([(0, y), (width, y)], fill=(255, 255, 255, 14), width=1)
-
-    cx, cy = width // 2, height // 2
-    min_dim = min(width, height)
-
-    if style == 'portrait':
-        # Concentric halo rings + geometric bust silhouette for artistic avatar/family card
-        for idx, scale in enumerate((0.40, 0.31, 0.22)):
-            r = int(min_dim * scale)
-            alpha = 65 + idx * 35
-            color = p_rgb if idx % 2 == 0 else s_rgb
-            draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(*color, alpha), width=2)
-        # Abstract serene silhouette crest
-        head_r = int(min_dim * 0.11)
-        head_y = cy - int(min_dim * 0.08)
-        draw.ellipse(
-            (cx - head_r, head_y - head_r, cx + head_r, head_y + head_r),
-            fill=(255, 255, 255, 26),
-            outline=(*p_rgb, 170),
-            width=2,
-        )
-        sh_w, sh_h = int(min_dim * 0.22), int(min_dim * 0.16)
-        sh_y = cy + int(min_dim * 0.14)
-        draw.pieslice(
-            (cx - sh_w, sh_y - sh_h, cx + sh_w, sh_y + sh_h),
-            180,
-            360,
-            fill=(255, 255, 255, 20),
-            outline=(*s_rgb, 150),
-            width=2,
-        )
-    elif style == 'project':
-        # Neural mesh constellation
-        pts = []
-        for i in range(12):
-            ang = (i / 12.0) * math.tau
-            rad = min_dim * (0.28 + 0.09 * math.sin(i * 1.7))
-            pts.append((cx + math.cos(ang) * rad, cy + math.sin(ang) * rad))
-        for i, (x1, y1) in enumerate(pts):
-            for j in range(i + 1, len(pts)):
-                if (i + j) % 3 == 0:
-                    x2, y2 = pts[j]
-                    draw.line([(x1, y1), (x2, y2)], fill=(*p_rgb, 65), width=2)
-            draw.ellipse((x1 - 5, y1 - 5, x1 + 5, y1 + 5), fill=(*s_rgb, 210))
-        r_core = int(min_dim * 0.16)
-        draw.ellipse((cx - r_core, cy - r_core, cx + r_core, cy + r_core), outline=(255, 255, 255, 110), width=2)
-    else:
-        # Clean emblem orbital badge
-        for idx, scale in enumerate((0.41, 0.30)):
-            r = int(min_dim * scale)
-            draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(*p_rgb, 140 - idx * 40), width=3)
-
-    base = Image.alpha_composite(base, overlay)
-    final_draw = ImageDraw.Draw(base)
-
-    # Crisp centered monogram & subtle caption
-    font_big = _load_font(max(28, int(min_dim * 0.17)), bold=True)
-    font_sub = _load_font(max(13, int(min_dim * 0.042)), bold=False)
-
-    bbox = final_draw.textbbox((0, 0), monogram, font=font_big)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    ty_offset = int(min_dim * 0.19) if style == 'portrait' else -th // 2
-    if style == 'portrait':
-        final_draw.text(((width - tw) / 2, cy + ty_offset), monogram, font=font_big, fill=(248, 250, 252, 235))
-    else:
-        final_draw.text(((width - tw) / 2, cy + ty_offset), monogram, font=font_big, fill=(248, 250, 252, 240))
-
-    if subtitle:
-        sb = final_draw.textbbox((0, 0), subtitle, font=font_sub)
-        sw = sb[2] - sb[0]
-        final_draw.text(
-            ((width - sw) / 2, height - int(min_dim * 0.12)),
-            subtitle,
-            font=font_sub,
-            fill=(203, 213, 225, 200),
-        )
-
-    out = io.BytesIO()
-    base.convert('RGB').save(out, format='PNG', optimize=True)
-    return out.getvalue()
 
 
 def _attach_generated_image(instance, field_name: str, filename: str, png_bytes: bytes):
@@ -241,7 +86,7 @@ class Command(BaseCommand):
         social_specs = [
             ('linkedin', 'LinkedIn', 'https://www.linkedin.com/', '/in/smarak-haldar', True, True, 1),
             ('website', 'Aethereal Logic', 'https://aethereal-logic.com', 'aethereal-logic.com', True, True, 2),
-            ('github', 'GitHub', 'https://github.com/', '@smarakhaldar', True, True, 3),
+            ('github', 'GitHub', 'https://github.com/Smarak-Haldar-01', '@Smarak-Haldar-01', True, True, 3),
             ('x', 'X / Twitter', 'https://x.com/', '@smarakhaldar', False, True, 4),
             ('email', 'Email', 'mailto:smarak@aethereal-logic.com', 'smarak@aethereal-logic.com', True, True, 5),
         ]
@@ -552,109 +397,8 @@ class Command(BaseCommand):
             )
             edu_objs.append(e_obj)
 
-        # 9. Projects (LinkedIn complete)
-        proj_specs = [
-            {
-                'name': 'Aethereal Cortex · Multi-Agent Enterprise Engine',
-                'tagline': 'Autonomous workflow orchestration with deterministic policy verification',
-                'description': (
-                    'Designed and launched Aethereal Logic Technologies’ flagship cognitive orchestration platform.\n'
-                    'Combines hybrid vector-graph memory, deterministic verification guardrails, and sub-second tool execution.\n'
-                    'Deployed across enterprise operations teams with full audit trails and RBAC isolation.'
-                ),
-                'start_month': 9,
-                'start_year': 2023,
-                'end_month': None,
-                'end_year': None,
-                'is_current': True,
-                'associated_career': career_objs[0],
-                'associated_education': None,
-                'project_url': 'https://aethereal-logic.com',
-                'source_url': '',
-                'contributors': 'Smarak Haldar (Chief Architect), Aethereal Core AI Group',
-                'impact_metric': '4.2x Operational Throughput · SOC2-Ready Auditability',
-                'skills': ['Agentic AI & LLMs', 'Python & Django', 'System Architecture', 'Zero-Trust Security', 'MLOps & Inference'],
-                'colors': ('#22d3ee', '#a855f7', 'CORTEX', 'AETHEREAL CORE ENGINE'),
-                'featured': True,
-                'order': 1,
-            },
-            {
-                'name': 'Chronos Pulse · Real-Time Cloud Telemetry Mesh',
-                'tagline': 'Low-overhead distributed tracing and predictive SLO anomaly detection',
-                'description': (
-                    'Built a unified telemetry ingestion pipeline capable of correlating traces, metrics, and edge latency anomalies.\n'
-                    'Utilized adaptive sampling and streaming anomaly detection to catch cascading failures before customer impact.'
-                ),
-                'start_month': 2,
-                'start_year': 2023,
-                'end_month': 11,
-                'end_year': 2024,
-                'is_current': False,
-                'associated_career': career_objs[0],
-                'associated_education': None,
-                'project_url': 'https://aethereal-logic.com',
-                'source_url': '',
-                'contributors': 'Smarak Haldar, Cloud Reliability Engineering Team',
-                'impact_metric': '68% Faster Mean-Time-to-Resolution (MTTR)',
-                'skills': ['Cloud & Kubernetes', 'Real-Time Telemetry', 'Distributed Databases', 'TypeScript & 3D Web'],
-                'colors': ('#818cf8', '#10b981', 'PULSE', 'DISTRIBUTED TELEMETRY MESH'),
-                'featured': True,
-                'order': 2,
-            },
-            {
-                'name': 'Hyperion Spatial Studio · 3D Knowledge Twin',
-                'tagline': 'Interactive WebGL spatial explorer for enterprise architecture graphs',
-                'description': (
-                    'Created a GPU-accelerated browser interface transforming complex service dependency graphs into interactive 3D constellations.\n'
-                    'Enables CTOs and principal engineers to trace blast radius, latency hotspots, and compliance boundaries visually.'
-                ),
-                'start_month': 5,
-                'start_year': 2021,
-                'end_month': 2,
-                'end_year': 2022,
-                'is_current': False,
-                'associated_career': career_objs[1],
-                'associated_education': None,
-                'project_url': '',
-                'source_url': '',
-                'contributors': 'Smarak Haldar, Visualization Lab',
-                'impact_metric': '60 FPS on 25,000+ Graph Nodes',
-                'skills': ['TypeScript & 3D Web', 'System Architecture', 'Product Strategy'],
-                'colors': ('#f59e0b', '#22d3ee', 'HYPERION', 'SPATIAL KNOWLEDGE TWIN'),
-                'featured': True,
-                'order': 3,
-            },
-        ]
-        for idx, spec in enumerate(proj_specs, start=1):
-            p_obj, _ = Project.objects.update_or_create(
-                name=spec['name'],
-                defaults={
-                    'tagline': spec['tagline'],
-                    'description': spec['description'],
-                    'start_month': spec['start_month'],
-                    'start_year': spec['start_year'],
-                    'end_month': spec['end_month'],
-                    'end_year': spec['end_year'],
-                    'is_current': spec['is_current'],
-                    'associated_career': spec['associated_career'],
-                    'associated_education': spec['associated_education'],
-                    'project_url': spec['project_url'],
-                    'source_url': spec['source_url'],
-                    'contributors': spec['contributors'],
-                    'impact_metric': spec['impact_metric'],
-                    'is_featured': spec['featured'],
-                    'display_order': spec['order'],
-                    'is_published': True,
-                },
-            )
-            p_obj.skills.set([skill_map[n] for n in spec['skills'] if n in skill_map])
-            p_col, s_col, mono, sub = spec['colors']
-            _attach_generated_image(
-                p_obj,
-                'thumbnail',
-                f'project-{idx}-{mono.lower()}.png',
-                _render_studio_graphic(960, 600, p_col, s_col, mono, sub, style='project'),
-            )
+        # 9. Projects (Major GitHub repositories from https://github.com/Smarak-Haldar-01)
+        sync_github_projects_and_profile(remove_sample_placeholders=True)
 
         # 10. Courses (LinkedIn complete)
         course_specs = [

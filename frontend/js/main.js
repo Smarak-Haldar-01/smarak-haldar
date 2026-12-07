@@ -281,11 +281,22 @@ function initProjectInspectorModal(projects = []) {
     }
 
     if (project.thumbnail_url) {
+      const mediaBox = document.createElement('div');
+      mediaBox.className =
+        'relative flex h-56 sm:h-64 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 p-3 mb-5';
+      const echo = document.createElement('img');
+      echo.src = project.thumbnail_url;
+      echo.alt = '';
+      echo.setAttribute('aria-hidden', 'true');
+      echo.className =
+        'pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-2xl';
       const img = document.createElement('img');
       img.src = project.thumbnail_url;
       img.alt = project.name;
-      img.className = 'w-full h-52 sm:h-64 object-cover rounded-2xl border border-white/10 mb-5';
-      modalBody.appendChild(img);
+      img.className = 'relative z-10 max-h-full max-w-full h-auto w-auto object-contain rounded-xl';
+      mediaBox.appendChild(echo);
+      mediaBox.appendChild(img);
+      modalBody.appendChild(mediaBox);
     }
 
     if (project.impact_metric) {
@@ -351,7 +362,9 @@ function initProjectInspectorModal(projects = []) {
         s.rel = 'noopener noreferrer';
         s.className =
           'inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors';
-        s.textContent = 'View Source / Paper ↗';
+        s.textContent = project.source_url.includes('github.com')
+          ? 'GitHub Repo ↗'
+          : 'View Source / Paper ↗';
         actions.appendChild(s);
       }
       modalBody.appendChild(actions);
