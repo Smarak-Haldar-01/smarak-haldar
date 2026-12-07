@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+db.sqlite3
+.env
+node_modules/
+media/
+staticfiles/
+.venv/
+*.log
+*.map
+deploy/*.zip

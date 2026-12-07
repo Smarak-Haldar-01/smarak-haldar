@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative flex min-h-[78vh] items-center justify-center px-4 pt-28 pb-20">
+  <div class="glass-panel max-w-lg w-full rounded-3xl p-8 sm:p-10 text-center">
+    <div class="section-badge mb-5">404 · Coordinate Not Found</div>
+    <h1 class="font-display-tight text-3xl sm:text-4xl font-bold text-white mb-3">
+      Nothing Exists at This Route
+    </h1>
+    <p class="text-sm text-slate-400 mb-7">
+      The requested address is unavailable or restricted. Return to Smarak Haldar’s executive portfolio.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 px-6 py-3 text-sm font-bold text-slate-950"
+    >
+      ← Return Home
+    </a>
+  </div>
+</section>
+{% endblock %}
